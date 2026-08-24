@@ -2312,3 +2312,144 @@ Object.assign(SOURCES, {
   });
   VUE_GLOBALE["climat-quebec"]["Économie"] = { t: "Fin du mazout avec aide; transport collectif gratuit (dépenses des ménages)", s: "officiel", src: "climat-programme2022" };
 })();
+
+/* ==========================================================================
+   ENRICHISSEMENT no 4 — Loisir, sport et vie active (plates-formes 2022
+   datées + actions gouvernementales 2026) — 25 août 2026.
+   ========================================================================== */
+Object.assign(SOURCES, {
+  "rc-sport-2022": {
+    titre: "Sports et loisirs : les besoins en Outaouais cadrent-ils avec les promesses électorales ?",
+    organisme: "Radio-Canada",
+    type: "Source médiatique de contexte (engagements 2022 — dossier daté)",
+    datePublication: "22 septembre 2022",
+    dateConsultation: "25 août 2026",
+    url: "https://ici.radio-canada.ca/nouvelle/1915092/elections-quebec-2022-sports-loisirs-offres-promesses-partis-politiques",
+    extrait: "CAQ : investir 1,5 milliard de dollars pour la rénovation et la construction d'installations sportives et récréatives. PLQ : crédit d'impôt pour activités physiques, artistiques, culturelles ou récréatives porté de 500 $ à 1000 $ par enfant; création d'un ministère du Sport et des Loisirs. PQ : minimum de 30 minutes d'activité physique, motrice ou de loisir par jour du CPE au secondaire; appui aux installations sportives, récréatives et de plein air. PCQ : crédit d'impôt de 500 $ pour les abonnements au gymnase; 30 minutes d'activité par jour.",
+    theme: "Loisir et sport — plateformes 2022",
+    statut: "verifie"
+  },
+  "bulletinsportif-2022": {
+    titre: "Le sport, qui en fera un enjeu politique ? (relevé des plateformes 2022)",
+    organisme: "Le Bulletin sportif (média spécialisé)",
+    type: "Source médiatique hors liste blanche (engagements 2022 — dossier daté)",
+    datePublication: "15 septembre 2022",
+    dateConsultation: "25 août 2026",
+    url: "https://bulletinsportif.ca/2022-09-15/le-sport-qui-en-fera-un-enjeu-politique/",
+    extrait: "PLQ : gymnase dans toutes les écoles qui le demanderont; accès gratuit à un projet pédagogique particulier (concentration, sport-études) jusqu'à 5000 $; une heure d'activité par jour au primaire. QS : rendre les infrastructures accessibles aux personnes en situation de handicap; reconnaître le travail non rémunéré des bénévoles du sport; programmes particuliers de sport à l'école.",
+    theme: "Loisir et sport — plateformes 2022",
+    statut: "horsliste", horsListe: true
+  },
+  "tva-benevolat-2026": {
+    titre: "Québec investit 1 M$ pour soutenir le bénévolat en loisir et en sport",
+    organisme: "TVA Nouvelles",
+    type: "Source médiatique hors liste blanche (action gouvernementale 2026)",
+    datePublication: "19 juillet 2026",
+    dateConsultation: "25 août 2026",
+    url: "https://www.tvanouvelles.ca/2026-07-19/quebec-investit-1-m-pour-soutenir-le-benevolat-en-loisir-et-en-sport",
+    extrait: "Investissement d'un million de dollars pour un cadre d'orientation visant à stimuler le bénévolat dans les secteurs du loisir et du sport; 17 projets; soutien aux unités régionales de loisir et de sport (gouvernement CAQ, précampagne).",
+    theme: "Loisir et sport — actions 2026",
+    statut: "horsliste", horsListe: true
+  },
+  "monfric-loisirs-2026": {
+    titre: "22 millions $ pour les loisirs communautaires",
+    organisme: "MonFric",
+    type: "Source médiatique hors liste blanche (action gouvernementale 2026)",
+    datePublication: "16 juillet 2026",
+    dateConsultation: "25 août 2026",
+    url: "https://www.monfric.ca/nouvelles/22-millions-pour-les-loisirs-communautaires-voici-ce-que-ca-change-pour-les-quebecois",
+    extrait: "Plus de 22 millions de dollars sur trois ans pour 63 centres communautaires de loisir, patros et organismes (annonce de la ministre Kariane Bourassa, gouvernement CAQ, précampagne).",
+    theme: "Loisir et sport — actions 2026",
+    statut: "horsliste", horsListe: true
+  },
+  "umq-pafirspa-2026": {
+    titre: "Programme d'aide financière aux infrastructures récréatives, sportives et de plein air (PAFIRSPA) — 300 M$",
+    organisme: "UMQ (relais d'une annonce gouvernementale)",
+    type: "Source médiatique hors liste blanche (action gouvernementale 2026)",
+    datePublication: "Annonce du 23 février 2026",
+    dateConsultation: "25 août 2026",
+    url: "https://umq.qc.ca/publication/appel-a-projets-programme-daide-financiere-aux-infrastructures-recreatives-sportives-et-de-plein-air-pafirspa/",
+    extrait: "Enveloppe de 300 millions de dollars pour la construction, la rénovation ou l'amélioration d'infrastructures récréatives, sportives et de plein air; jusqu'à 66 % des dépenses, maximum 20 M$ par projet (gouvernement CAQ).",
+    theme: "Loisir et sport — actions 2026",
+    statut: "horsliste", horsListe: true
+  }
+});
+
+(function () {
+  const parId = {};
+  PARTIS.forEach((p) => (parId[p.id] = p));
+  const E = (theme, titre, detail, objectif, echeance, cout, sourceId, datePublication, statut) => ({
+    theme, titre, detail, objectif, echeance, cout, sourceId, datePublication, statut
+  });
+
+  parId["caq"].engagements.push(
+    E("loisir", "2026 (actions du gouvernement sortant) : 300 M$ d'infrastructures sportives (PAFIRSPA), 22 M$ pour les loisirs communautaires, 1 M$ pour le bénévolat",
+      "Actions annoncées en 2026 par le gouvernement dirigé par la CAQ : PAFIRSPA (300 M$ pour la construction/rénovation d'infrastructures récréatives, sportives et de plein air); 22 M$ sur trois ans pour 63 centres communautaires de loisir; 1 M$ pour le bénévolat en loisir et sport. Sources hors liste blanche : vérification requise.",
+      "Non précisé", "2026", "300 M$ + 22 M$ + 1 M$ (selon les comptes rendus)", "umq-pafirspa-2026", "Février-juillet 2026", "horsliste"),
+    E("loisir", "Engagement 2022 consigné : 1,5 G$ pour les installations sportives et récréatives",
+      "Plateforme 2022 (Radio-Canada, dossier daté du 22 septembre 2022) : investir 1,5 milliard de dollars pour la rénovation et la construction d'installations sportives et récréatives (arénas, terrains de soccer, piscines). Engagement 2022 : non reconfirmé pour 2026 dans les sources consultées.",
+      "Non précisé", "Engagement 2022", "1,5 G$ (selon le dossier)", "rc-sport-2022", "22 septembre 2022", "media")
+  );
+  parId["plq"].engagements.push(
+    E("loisir", "Engagements 2022 consignés : ministère du Sport et des Loisirs, crédit d'impôt 1000 $, gymnases scolaires",
+      "Plateforme 2022 (Radio-Canada et Le Bulletin sportif, dossiers datés de septembre 2022) : créer un vrai ministère des Sports et des Loisirs; crédit d'impôt pour activités physiques, artistiques, culturelles ou récréatives porté de 500 $ à 1000 $ par enfant; gymnase dans toutes les écoles qui le demanderont; une heure d'activité par jour au primaire; accès gratuit à un projet sport-études jusqu'à 5000 $. Engagements 2022 : non reconfirmés pour 2026 dans les sources consultées.",
+      "Non précisé", "Engagements 2022", "Non précisé", "rc-sport-2022", "22 septembre 2022", "media")
+  );
+  parId["pq"].engagements.push(
+    E("loisir", "Engagement 2022 consigné : 30 minutes d'activité physique par jour du CPE au secondaire",
+      "Plateforme 2022 (Radio-Canada, dossier daté du 22 septembre 2022) : intégrer un minimum de 30 minutes d'activité physique, motrice ou de loisir par jour du CPE au secondaire; appuyer le développement d'installations sportives, récréatives et de plein air; faciliter l'accès au parascolaire. Engagement 2022 : non reconfirmé pour 2026 dans les sources consultées.",
+      "Non précisé", "Engagement 2022", "Non précisé", "rc-sport-2022", "22 septembre 2022", "media")
+  );
+  parId["pcq"].engagements.push(
+    E("loisir", "Engagement 2022 consigné : crédit d'impôt de 500 $ pour les abonnements au gymnase",
+      "Plateforme 2022 (Radio-Canada, dossier daté du 22 septembre 2022) : crédit d'impôt de 500 $ pour les abonnements au gymnase; 30 minutes d'activité physique par jour pour les jeunes. Engagement 2022 : non reconfirmé pour 2026 dans les sources consultées.",
+      "Non précisé", "Engagement 2022", "Non précisé", "rc-sport-2022", "22 septembre 2022", "media")
+  );
+  parId["qs"].engagements.push(
+    E("loisir", "Engagements 2022 consignés : infrastructures accessibles aux personnes handicapées; reconnaissance des bénévoles du sport",
+      "Plateforme 2022 (Le Bulletin sportif, dossier daté du 15 septembre 2022, hors liste blanche) : rendre les infrastructures accessibles aux personnes en situation de handicap; reconnaître le travail non rémunéré des bénévoles du sport; programmes particuliers de sport à l'école. Engagements 2022 : non reconfirmés pour 2026 dans les sources consultées.",
+      "Non précisé", "Engagements 2022", "Non précisé", "bulletinsportif-2022", "15 septembre 2022", "horsliste")
+  );
+
+  Object.assign(VUE_GLOBALE.caq, { "Loisir, sport et vie active": { t: "2026 : PAFIRSPA 300 M$, 22 M$ loisirs communautaires, 1 M$ bénévolat; 2022 : 1,5 G$ infrastructures", s: "horsliste", src: "umq-pafirspa-2026" } });
+  Object.assign(VUE_GLOBALE.plq, { "Loisir, sport et vie active": { t: "2022 : ministère du Sport et des Loisirs; crédit 1000 $; gymnases scolaires", s: "media", src: "rc-sport-2022" } });
+  Object.assign(VUE_GLOBALE.pq, { "Loisir, sport et vie active": { t: "2022 : 30 min d'activité physique/jour du CPE au secondaire", s: "media", src: "rc-sport-2022" } });
+  Object.assign(VUE_GLOBALE.pcq, { "Loisir, sport et vie active": { t: "2022 : crédit d'impôt 500 $ (gymnase)", s: "media", src: "rc-sport-2022" } });
+  Object.assign(VUE_GLOBALE.qs, { "Loisir, sport et vie active": { t: "2022 : infrastructures accessibles; reconnaissance des bénévoles", s: "horsliste", src: "bulletinsportif-2022" } });
+})();
+
+/* ==========================================================================
+   ENRICHISSEMENT no 5 — Climat Québec : vie active et fiscalité (programme
+   officiel 2022, mesures 2.10 et 2.12) — 25 août 2026.
+   ========================================================================== */
+(function () {
+  const parId = {};
+  PARTIS.forEach((p) => (parId[p.id] = p));
+  parId["climat-quebec"].engagements.push({
+    theme: "loisir",
+    titre: "Encourager le transport actif à vélo et à pied (mesure 2.10)",
+    detail: "Programme officiel (2022), mesure 2.10 : « Mettra en place un maximum de mesures pour encourager le transport actif à vélo et à pied. »",
+    objectif: "Réduire l'utilisation de l'automobile (formulation du programme)",
+    echeance: "Premier mandat (formulation du programme)",
+    cout: "Non précisé",
+    sourceId: "climat-programme2022",
+    datePublication: "23 avril 2022",
+    statut: "officiel"
+  });
+  parId["climat-quebec"].engagements.push({
+    theme: "fiscalite",
+    titre: "Taxe de vente sur les véhicules modulée selon les GES émis (mesure 2.12)",
+    detail: "Programme officiel (2022), mesure 2.12 : « Révisera la taxe de vente sur les véhicules afin de la moduler en fonction des GES émis tout en gardant la même assiette fiscale. »",
+    objectif: "Assiette fiscale inchangée (formulation du programme)",
+    echeance: "Premier mandat (formulation du programme)",
+    cout: "Assiette fiscale constante",
+    sourceId: "climat-programme2022",
+    datePublication: "23 avril 2022",
+    statut: "officiel"
+  });
+  Object.assign(VUE_GLOBALE["climat-quebec"], {
+    "Loisir, sport et vie active": { t: "Transport actif à vélo et à pied encouragé (mesure 2.10)", s: "officiel", src: "climat-programme2022" },
+    "Finances publiques et gestion de la dette": null
+  });
+  VUE_GLOBALE["climat-quebec"]["Mode de scrutin"] = null;
+})();

@@ -485,7 +485,7 @@
       const eng = (p.engagements || []).filter((e) => e.theme === t.id && e.statut !== "non-precise");
       const corps = eng.length
         ? eng.map((e) => engagementHTML(p, t.nom, e)).join("")
-        : '<p class="non-precise">' + NON_PRECISE_SOURCES + "</p>";
+        : "<p class=\"non-precise\">Vérifié le " + SITE.maj + " (site officiel du parti et sources recensées) : le parti n'a publié aucun engagement sur ce thème à ce jour. " + NON_PRECISE_SOURCES + "</p>";
       return (
         '<details class="accordeon"><summary><span style="display:inline-flex;gap:10px;align-items:center"><span class="point-parti" style="--accent:' + p.accent + '"></span>' +
         esc(t.nom) + "</span></summary><div class='accordeon-corps'>" +
@@ -591,7 +591,7 @@
           '<br>' + statutEtiquette(c.s) +
           (c.src ? ' <button type="button" class="btn btn-texte btn-petit" data-action="voir-source" data-source="' + c.src + '">Source</button>' : "") +
           "</p>"
-        : '<p class="non-precise" style="margin:6px 0 0;font-size:.9rem">' + NON_PRECISE + "</p>";
+        : '<p class="non-precise" style="margin:6px 0 0;font-size:.9rem">Aucun engagement publié dans les documents consultés.</p>';
       return '<div class="carte" style="padding:12px 14px"><strong style="font-size:.85rem">' + esc(theme) + "</strong>" + corps + "</div>";
     }).join("");
   }
