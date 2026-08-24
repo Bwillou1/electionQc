@@ -135,17 +135,17 @@
       titre: "Image principale du site",
       auteur: "Image générée par intelligence artificielle pour ce site",
       plateforme: "Outil de génération d'images (usage interne)",
-      url: "site/images/hero.jpg",
+      url: "images/hero.jpg",
       licence: "Image créée pour ce site. Aucune scène réelle, aucune personne réelle, aucun symbole de parti.",
       consultation: "23 août 2026",
       modification: "Image originale non modifiée",
       ia: true
     },
-    "fond-caq": { parti: "Coalition Avenir Québec", fichier: "site/images/fond-caq.jpg" },
-    "fond-plq": { parti: "Parti libéral du Québec", fichier: "site/images/fond-plq.jpg" },
-    "fond-pq": { parti: "Parti Québécois", fichier: "site/images/fond-pq.jpg" },
-    "fond-qs": { parti: "Québec solidaire", fichier: "site/images/fond-qs.jpg" },
-    "fond-pcq": { parti: "Parti conservateur du Québec", fichier: "site/images/fond-pcq.jpg" }
+    "fond-caq": { parti: "Coalition Avenir Québec", fichier: "images/fond-caq.jpg" },
+    "fond-plq": { parti: "Parti libéral du Québec", fichier: "images/fond-plq.jpg" },
+    "fond-pq": { parti: "Parti Québécois", fichier: "images/fond-pq.jpg" },
+    "fond-qs": { parti: "Québec solidaire", fichier: "images/fond-qs.jpg" },
+    "fond-pcq": { parti: "Parti conservateur du Québec", fichier: "images/fond-pcq.jpg" }
   };
 
   function creditContenu(id) {

@@ -1346,7 +1346,7 @@ const LICENCES = [
   {
     nom: "Images générées par intelligence artificielle",
     fournisseur: "Images créées pour ce site le 23 août 2026",
-    url: "site/images/ (hero.jpg, fond-*.jpg)",
+    url: "images/ (hero.jpg, fond-*.jpg)",
     version: "Sans objet",
     licence: "Créées pour ce site; déclarées comme générées par IA dans leurs crédits",
     attribution: "« Généré par intelligence artificielle. Image créée pour ce site, date de génération : 23 août 2026. Cette image ne représente pas une scène réelle. »",

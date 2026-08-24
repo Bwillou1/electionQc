@@ -12,12 +12,17 @@ Site web francophone, documentaire et strictement neutre, destiné à aider les 
 
 ## Contenu
 
-- `site/` — le site statique (HTML/CSS/JS, sans dépendance externe).
-  - `index.html` — coquille de l'application (menu latéral, réglages, avertissement général, pied de page).
-  - `css/styles.css` — design system inspiré des principes Material 3 (identité visuelle originale), thème clair/sombre, styles d'impression.
-  - `js/data.js` — données : registre des 20 partis provinciaux autorisés (Élections Québec, consulté le 23 août 2026), sources, engagements documentés, comparateur, licences.
-  - `js/app.js` — routeur, rendu, mode normal/avancé, accessibilité (clavier, lecteurs d'écran), modales de crédits et de sources, signalement d'erreur.
-  - `images/` — image principale et arrière-plans générés par IA (crédités comme tels).
+Le site statique (HTML/CSS/JS, sans dépendance externe) est à la racine du dépôt et publié sur GitHub Pages :
+
+- **Adresse publique : https://bwillou1.github.io/electionQc/**
+- `index.html` — coquille de l'application (menu latéral, réglages, avertissement général, pied de page).
+- `css/styles.css` — design system inspiré des principes Material 3 (identité visuelle originale), thème clair/sombre, styles d'impression.
+- `js/data.js` — données : registre des 20 partis provinciaux autorisés (Élections Québec, consulté le 23 août 2026), sources, engagements documentés, comparateur, licences.
+- `js/app.js` — routeur, rendu, mode normal/avancé, accessibilité (clavier, lecteurs d'écran), modales de crédits et de sources, signalement d'erreur.
+- `images/` — image principale et arrière-plans générés par IA (crédités comme tels).
+- `.nojekyll` — désactive Jekyll pour que GitHub Pages serve le site tel quel.
+
+GitHub Pages est configuré pour déployer la racine de la branche `arena/01a03104-electionqc` à chaque poussée.
 
 ## Fonctionnalités
 
