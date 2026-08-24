@@ -498,6 +498,17 @@ const PARTIS = [
         sourceId: "src-pacq",
         datePublication: "Publiée sur le site officiel (consultée le 23 août 2026)",
         statut: "officiel"
+      },
+      {
+        theme: "economie-cout",
+        titre: "Réforme fiscale visant à augmenter le revenu net des Québécois",
+        detail: "Selon le site officiel : la réforme fiscale 2027-2030 vise « à augmenter le revenu net des Québécois, à récompenser le travail, à attirer les investissements et à améliorer la compétitivité économique du Québec ». Le détail chiffré n'a pas été retranscrit sur ce site.",
+        objectif: "Augmenter le revenu net (formulation du parti)",
+        echeance: "Période 2027-2030 (selon le titre du document)",
+        cout: "Non précisé",
+        sourceId: "src-pacq",
+        datePublication: "Publiée sur le site officiel (consultée le 23 août 2026)",
+        statut: "officiel"
       }
     ]
   },
@@ -1967,4 +1978,337 @@ const VUE_GLOBALE = {
     cout: "28 M$ selon La Presse (à confirmer)",
     sourceId: "lp-itinerance", dateDoc: "15 août 2026", statut: "horsliste"
   });
+})();
+
+/* ==========================================================================
+   ENRICHISSEMENT no 2 — recherches des 24-25 août 2026 :
+   objectif « aucun thème principal vide pour les 8 partis vedettes ».
+   ========================================================================== */
+Object.assign(SOURCES, {
+  "lp-promesses-frechette": {
+    titre: "Quelles sont les promesses de Christine Fréchette ?",
+    organisme: "La Presse",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "12 avril 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.lapresse.ca/actualites/politique/2026-04-12/quelles-sont-les-promesses-de-christine-frechette.php",
+    extrait: "Finances : détaxer des produits de consommation courante (épicerie); rembourser une part significative des droits de mutation pour premiers acheteurs; réduction du coût des immatriculations; remboursement permanent de la taxe carbone aux producteurs agricoles. Santé : salles d'attente virtuelles, téléconsultation, 1 million d'heures de soins à domicile. Éducation : indexation des budgets au rythme de l'inflation, écoles construites par le privé, extension de la loi 101 à la formation générale aux adultes et à la formation professionnelle. Économie : approvisionnement de l'État auprès d'entreprises québécoises, avantages fiscaux au repreneuriat, analyse du gaz de schiste, abolition temporaire des quotas de véhicules électriques. Autres : rouvrir le PEQ pour deux ans; troisième lien abandonné, nouveau tracé à l'est, privé et péage.",
+    theme: "Parti — CAQ / Promesses de la chefferie",
+    statut: "horsliste", horsListe: true
+  },
+  "lactualite-salles": {
+    titre: "Des salles d'attente virtuelles pour moderniser l'accès aux soins, annonce Fréchette",
+    organisme: "L'actualité",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "19 juin 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://lactualite.com/actualites/des-salles-dattente-virtuelles-pour-moderniser-lacces-aux-soins-annonce-frechette/",
+    extrait: "Appels d'offres pour des projets pilotes de salles d'attente virtuelles et de téléconsultation (Lanaudière, Capitale-Nationale); mise en service visée d'ici la fin de 2026; engagement pris pendant la course à la chefferie.",
+    theme: "Parti — CAQ / Santé",
+    statut: "horsliste", horsListe: true
+  },
+  "pq-plan-enviro": {
+    titre: "Le plan environnement du Parti Québécois 2026-2034",
+    organisme: "Parti Québécois (site officiel)",
+    type: "Source officielle du parti",
+    datePublication: "12 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://pq.org/nouvelles/le-plan-environnement-du-parti-quebecois-2026-2034-prendre-ses-responsabilites-senrichir-et-ameliorer-notre-qualite-de-vie/",
+    extrait: "« Passe mobilité » à 95 $/mois pour tous les réseaux; rabais VE de 2000 $ reconduit un an puis diminution graduelle sur quatre ans; cible « flexible » de GES de 42,5 % d'ici 2034; budgets carbone quinquennaux; recentrage du Fonds d'électrification; circularité de l'économie à 5 % en un premier mandat; économies d'énergie « prochaine Baie-James » (thermopompes, isolation); économies de 3000 à 4000 $ par année par ménage.",
+    theme: "Parti — PQ / Plan environnement",
+    statut: "verifie"
+  },
+  "lp-pq-environnement": {
+    titre: "Engagements environnementaux : le PQ mise sur les transports abordables",
+    organisme: "La Presse",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "12 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.lapresse.ca/actualites/politique/2026-08-12/engagements-environnementaux/le-pq-mise-sur-les-transports-abordables.php",
+    extrait: "Plan environnement de 50 pages étalé sur huit ans, non chiffré; entretien des infrastructures routières avant d'en ajouter; lutte contre la fraude à l'étiquetage et achat local.",
+    theme: "Parti — PQ / Plan environnement",
+    statut: "horsliste", horsListe: true
+  },
+  "ledroit-milliard": {
+    titre: "Charles Milliard se présente comme un chef nationaliste, fédéraliste et régionaliste",
+    organisme: "Le Droit / Le Nouvelliste",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "15-16 février 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.ledroit.com/actualites/2026-02-15/le-plq-accueille-avec-engouement-son-nouveau-chef-charles-milliard-HGNO3LW2G5HLREPKIGX24ZZNDM/",
+    extrait: "Télémédecine accessible « sept jours sur sept »; « faire de la santé mentale une priorité nationale »; « mettre l'économie au service de la transition environnementale, en faisant de l'innovation verte et de la mobilité durable un levier du développement ».",
+    theme: "Parti — PLQ / Santé et environnement",
+    statut: "horsliste", horsListe: true
+  },
+  "lactualite-pcq": {
+    titre: "Le PCQ propose de « renouer avec une culture pro-famille »",
+    organisme: "L'actualité",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "19 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://lactualite.com/actualites/le-parti-conservateur-du-quebec-propose-de-renouer-avec-une-culture-pro-famille/",
+    extrait: "Quatre priorités : accroître la richesse, augmenter l'offre de soins en santé, redonner de l'oxygène aux familles, renforcer l'autonomie. Soutenir les locataires à revenus modiques via l'Allocation-logement « plutôt que de subventionner du béton » (HLM). La réduction de la fonction publique exclut les réseaux de la santé et de l'éducation.",
+    theme: "Parti — PCQ / Plateforme",
+    statut: "horsliste", horsListe: true
+  },
+  "lactualite-qs-loi2": {
+    titre: "« Retirez la loi 2 » sur les médecins, somme Ghazal",
+    organisme: "L'actualité",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "8 novembre 2025",
+    dateConsultation: "24 août 2026",
+    url: "https://lactualite.com/actualites/quebec-solidaire-somme-le-gouvernement-de-la-caq-de-retirer-sa-loi-2-sur-les-medecins/",
+    extrait: "Ruba Ghazal exige le retrait de la loi 2 qui change la rémunération des médecins, leur impose des cibles de performance et les menace de sanctions.",
+    theme: "Parti — QS / Santé",
+    statut: "horsliste", horsListe: true
+  },
+  "pvq-economie2022": {
+    titre: "Programme du PVQ — volet économie et fiscalité (page officielle)",
+    organisme: "Parti Vert du Québec",
+    type: "Source officielle du parti",
+    datePublication: "Programme 2022",
+    dateConsultation: "24 août 2026",
+    url: "https://www.pvq.qc.ca/2022-05-04/economie-2/",
+    extrait: "Paliers d'impôts par tranches de 10 000 $ au-dessus de 120 000 $ (taux combiné maximal 75 %); tripler les impôts provinciaux des grandes entreprises (pas les PME); taxe de 1,5 % sur le capital des institutions financières (500 M$/an) pour financer la gratuité scolaire de la garderie à l'université; taxer le carbone des grandes industries; nationalisation des transports collectifs et de la foresterie sur terres publiques.",
+    theme: "Parti — PVQ / Fiscalité et éducation",
+    statut: "verifie"
+  },
+  "climat-programme2022": {
+    titre: "Programme de Climat Québec (adopté au congrès de fondation, 23 avril 2022, PDF officiel)",
+    organisme: "Climat Québec",
+    type: "Source officielle du parti",
+    datePublication: "23 avril 2022",
+    dateConsultation: "24 août 2026",
+    url: "https://climat.quebec/wp-content/uploads/2022/05/Programme-Climat-Que%CC%81bec-2022.pdf",
+    extrait: "Mesures contraignantes de réduction des GES industriels (électrification des procédés, fin du mazout résidentiel); « La forêt à la rescousse du climat »; « Mieux d'État » : santé (décentralisation, virage prévention, cliniques d'infirmières style SABSA 24-7 dans tous les CLSC, contrôle public des CHSLD et des cliniques familiales, maintien à domicile), éducation (connaissance de la crise climatique intégrée du primaire au postdoctorat), immigration (réfugiés climatiques, francisation obligatoire style COFI), habitation (logements sociaux selon les besoins régionaux).",
+    theme: "Parti — Climat Québec / Programme",
+    statut: "verifie"
+  }
+});
+
+(function () {
+  const parId = {};
+  PARTIS.forEach((p) => (parId[p.id] = p));
+  const E = (theme, titre, detail, objectif, echeance, cout, sourceId, datePublication, statut) => ({
+    theme, titre, detail, objectif, echeance, cout, sourceId, datePublication, statut
+  });
+
+  /* ----- CAQ ----- */
+  parId["caq"].engagements = parId["caq"].engagements.concat([
+    E("education", "Éducation : budgets indexés à l'inflation, écoles via le privé, loi 101 étendue",
+      "Promesses de la course à la chefferie (La Presse, hors liste blanche) : garantir une croissance des budgets de l'éducation « au minimum au rythme de l'inflation » via un projet de loi; confier au privé la construction, la propriété et l'entretien de nouvelles écoles dont l'État serait locataire; étendre la loi 101 à la formation générale aux adultes et à la formation professionnelle.",
+      "Protéger les services aux élèves (formulation rapportée)", "Non précisé", "Non précisé", "lp-promesses-frechette", "12 avril 2026", "horsliste"),
+    E("sante", "Salles d'attente virtuelles, téléconsultation, +1 M d'heures de soins à domicile",
+      "Promesses de la chefferie mises en œuvre par le gouvernement : projets pilotes de salles d'attente virtuelles aux urgences (appels d'offres annoncés en juin 2026, mise en service visée fin 2026), accès accru à la téléconsultation, 1 million d'heures supplémentaires de soins à domicile.",
+      "Non précisé", "Projets pilotes d'ici la fin de 2026 (selon L'actualité)", "Non précisé", "lactualite-salles", "19 juin 2026", "horsliste"),
+    E("environnement", "Quotas de véhicules électriques abolis temporairement; gaz de schiste à l'étude; taxe carbone remboursée aux agriculteurs",
+      "Promesses de la chefferie (La Presse, hors liste blanche) : abolir temporairement les quotas de vente de véhicules électriques imposés aux constructeurs; analyser la possibilité de relancer l'exploration et l'exploitation du gaz de schiste; rembourser en totalité et de façon permanente la taxe carbone payée par les producteurs agricoles.",
+      "Non précisé", "Non précisé", "Non précisé", "lp-promesses-frechette", "12 avril 2026", "horsliste"),
+    E("economie-cout", "Détaxer l'épicerie; taxe de bienvenue pour premiers acheteurs; immatriculations réduites",
+      "Promesses de la chefferie (La Presse, hors liste blanche) : détaxer des produits de consommation courante pour réduire la facture d'épicerie; rembourser une part significative des droits de mutation pour les premiers acheteurs et bonifier le Programme d'habitation abordable; retourner aux automobilistes, par une réduction du coût des immatriculations, les revenus supplémentaires de l'essence liés à la guerre en Iran.",
+      "Non précisé", "Non précisé", "Non précisé", "lp-promesses-frechette", "12 avril 2026", "horsliste"),
+    E("fiscalite", "Avantages fiscaux au repreneuriat; carbone remboursé aux agriculteurs",
+      "Promesses de la chefferie (La Presse, hors liste blanche) : instaurer des avantages fiscaux pour faciliter le transfert d'entreprises et le repreneuriat; remboursement permanent de la taxe carbone agricole.",
+      "Non précisé", "Non précisé", "Non précisé", "lp-promesses-frechette", "12 avril 2026", "horsliste"),
+    E("transports", "Troisième lien : abandon du tracé actuel, nouveau tracé à l'est, privé et péage",
+      "Promesse de la chefferie (La Presse, hors liste blanche) : abandonner l'actuel projet de troisième lien Québec-Lévis, présenter un nouveau tracé à l'est, confier le projet au privé et instaurer un péage.",
+      "Non précisé", "Non précisé", "Non précisé", "lp-promesses-frechette", "12 avril 2026", "horsliste"),
+    E("immigration", "Rouvrir le PEQ pour deux ans avec clause de droits acquis",
+      "Promesse de la chefferie (La Presse, hors liste blanche) : rouvrir le Programme de l'expérience québécoise pour deux ans afin d'accorder une clause de droits acquis aux immigrants présents au moment de la fermeture.",
+      "Non précisé", "Deux ans", "Non précisé", "lp-promesses-frechette", "12 avril 2026", "horsliste")
+  ]);
+
+  /* ----- PLQ ----- */
+  parId["plq"].engagements = parId["plq"].engagements.concat([
+    E("sante", "Télémédecine 7 jours sur 7; santé mentale « priorité nationale »",
+      "Selon Le Droit/Le Nouvelliste (hors liste blanche) : service de télémédecine accessible « sept jours sur sept »; « faire de la santé mentale une priorité nationale ».",
+      "Non précisé", "Non précisé", "Non précisé", "ledroit-milliard", "15 février 2026", "horsliste"),
+    E("environnement", "Innovation verte et mobilité durable comme leviers de développement",
+      "Selon Le Droit/Le Nouvelliste (hors liste blanche) : « mettre l'économie au service de la transition environnementale, en faisant de l'innovation verte et de la mobilité durable un levier du développement ».",
+      "Non précisé", "Non précisé", "Non précisé", "ledroit-milliard", "15 février 2026", "horsliste")
+  ]);
+
+  /* ----- PQ ----- */
+  parId["pq"].engagements = parId["pq"].engagements.concat([
+    E("environnement", "Plan environnement 2026-2034 : cible GES 42,5 % d'ici 2034, budgets carbone, circularité 5 %",
+      "Selon le site officiel (12 août 2026) : cible « flexible » de réduction des GES de 42,5 % d'ici 2034; budgets carbone quinquennaux; recentrage du Fonds d'électrification et de changements climatiques; indice de circularité de l'économie porté à 5 % en un premier mandat; protection du territoire agricole.",
+      "Non précisé", "2026-2034 (mesures étalées sur huit ans)", "Non chiffré dans le document consulté", "pq-plan-enviro", "12 août 2026", "officiel"),
+    E("economie-cout", "Économies d'énergie « prochaine Baie-James » : 3000 à 4000 $ par ménage par année",
+      "Selon le site officiel : bonification des programmes de rénovation (isolation, thermopompes), récupération de chaleur industrielle, mécanismes de financement innovants; économies directes de 3000 à 4000 $ par année par ménage; achat local et lutte contre la fraude à l'étiquetage.",
+      "3000 à 4000 $ d'économies par ménage par année (formulation du parti)", "Non précisé", "Non précisé", "pq-plan-enviro", "12 août 2026", "officiel"),
+    E("transports", "« Passe mobilité » à 95 $/mois pour tous les réseaux; rabais VE reconduit",
+      "Selon le site officiel : « passe mobilité » donnant accès à tous les réseaux de transport en commun du Québec pour 95 $ par mois; rabais de 2000 $ à l'achat d'un véhicule électrique reconduit un an puis diminution graduelle sur quatre ans; entretien des infrastructures routières existantes priorisé.",
+      "Non précisé", "Rabais VE : un an puis quatre ans de diminution", "Non chiffré dans le document consulté", "pq-plan-enviro", "12 août 2026", "officiel")
+  ]);
+
+  /* ----- QS ----- */
+  parId["qs"].engagements = parId["qs"].engagements.concat([
+    E("sante", "Retrait de la loi 2 sur les médecins; réinvestissement en santé mentale et services sociaux",
+      "Ruba Ghazal a exigé le retrait de la loi 2 (rémunération des médecins, cibles de performance, sanctions) selon L'actualité (hors liste blanche); le parti propose aussi un réinvestissement dans les services sociaux et la santé mentale (La Presse, hors liste blanche).",
+      "Non précisé", "Non précisé", "Non précisé", "lactualite-qs-loi2", "8 novembre 2025", "horsliste")
+  ]);
+
+  /* ----- PCQ ----- */
+  parId["pcq"].engagements = parId["pcq"].engagements.concat([
+    E("habitation", "Allocation-logement bonifiée plutôt que de « subventionner du béton » (HLM)",
+      "Selon L'actualité (hors liste blanche) : soutenir les locataires à revenus modiques en investissant dans des programmes existants comme l'Allocation-logement plutôt que de construire des HLM.",
+      "Non précisé", "Non précisé", "Non précisé", "lactualite-pcq", "19 août 2026", "horsliste"),
+    E("education", "La réduction de la fonction publique exclurait le réseau de l'éducation",
+      "Selon L'actualité et La Presse (hors liste blanche) : la cible de réduction de personnel « exclut les réseaux de la santé et de l'éducation » et ne vise que les employés administratifs.",
+      "Non précisé", "Non précisé", "Non précisé", "lactualite-pcq", "19 août 2026", "horsliste")
+  ]);
+
+  /* ----- PVQ ----- */
+  parId["pvq"].engagements = parId["pvq"].engagements.concat([
+    E("fiscalite", "Paliers d'impôt resserrés au-dessus de 120 000 $; tripler l'impôt des grandes entreprises",
+      "Programme officiel (2022) : paliers d'impôts par tranches de 10 000 $ au-dessus de 120 000 $ (taux combiné maximal 75 %); tripler les impôts provinciaux des grandes entreprises sans hausser ceux des PME; taxe de 1,5 % par année sur le capital des institutions financières.",
+      "Plus de 500 M$/an pour financer la gratuité scolaire (formulation du parti)", "Non précisé", "Non précisé", "pvq-economie2022", "Programme 2022", "officiel"),
+    E("education", "Gratuité scolaire de la garderie à l'université",
+      "Programme officiel (2022) : la taxe sur le capital des institutions financières financerait « la gratuité scolaire, de la garderie jusqu'à l'université ».",
+      "Gratuité scolaire (formulation du parti)", "Non précisé", "Voir fiscalité", "pvq-economie2022", "Programme 2022", "officiel"),
+    E("environnement", "Taxer le carbone des grandes industries; rationnement des combustibles fossiles; nationalisation de la foresterie publique",
+      "Programme officiel (2022) : taxer le carbone émis par les grandes industries, augmentation du prix du carbone et système de rationnement des combustibles fossiles; nationalisation de la foresterie sur les terres publiques.",
+      "Non précisé", "Non précisé", "Non précisé", "pvq-economie2022", "Programme 2022", "officiel"),
+    E("transports", "Nationalisation de l'ensemble des services de transport en commun",
+      "Programme officiel (2022) : « Nationalisation de l'ensemble des services de transport en commun. »",
+      "Non précisé", "Non précisé", "Non précisé", "pvq-economie2022", "Programme 2022", "officiel")
+  ]);
+
+  /* ----- Climat Québec ----- */
+  parId["climat-quebec"].engagements = parId["climat-quebec"].engagements.concat([
+    E("environnement", "Mesures contraignantes : électrification industrielle, fin du mazout résidentiel, forêt",
+      "Programme officiel (2022) : obliger les industries à réduire drastiquement leurs GES (bilan par usine, efficacité énergétique, remplacement du pétrole et du gaz par l'électricité verte); mettre fin à l'utilisation du mazout pour le chauffage résidentiel; chapitre « La forêt à la rescousse du climat ».",
+      "Non précisé", "Premier mandat (formulation du programme)", "Non précisé", "climat-programme2022", "23 avril 2022", "officiel"),
+    E("sante", "Décentraliser le réseau; virage prévention; cliniques d'infirmières 24-7 dans tous les CLSC",
+      "Programme officiel (2022) : décentraliser le réseau de la santé; cliniques d'infirmières de style « SABSA » 24-7 dans tous les CLSC; reprise du contrôle public des CHSLD et des cliniques familiales; services complets de maintien à domicile; reconnaissance des diplômes des immigrants du secteur de la santé.",
+      "Non précisé", "Non précisé", "Non précisé", "climat-programme2022", "23 avril 2022", "officiel"),
+    E("education", "Connaissance de la crise climatique intégrée du primaire au postdoctorat",
+      "Programme officiel (2022), mesure 5.15 : intégrer à tous les niveaux, du primaire au postdoctorat, une connaissance de la crise climatique.",
+      "Non précisé", "Non précisé", "Non précisé", "climat-programme2022", "23 avril 2022", "officiel"),
+    E("habitation", "Logements sociaux développés selon les besoins de chaque région",
+      "Programme officiel (2022), mesure 5.11 : assurer l'accès à un logement abordable en développant de nouveaux logements sociaux selon les besoins régionaux (Grand Nord, pergélisol, chaleur extrême à Montréal).",
+      "Non précisé", "Non précisé", "Non précisé", "climat-programme2022", "23 avril 2022", "officiel"),
+    E("immigration", "Statut de réfugiés climatiques; francisation obligatoire « style COFI »",
+      "Programme officiel (2022), mesure 5.14 : nouveau système d'accueil; définition internationale de réfugiés climatiques; cours de francisation et d'orientation obligatoires et financés; reconnaissance des diplômes accélérée.",
+      "Non précisé", "Non précisé", "Non précisé", "climat-programme2022", "23 avril 2022", "officiel")
+  ]);
+
+  /* ----- Vues globales : compléments ----- */
+  Object.assign(VUE_GLOBALE.caq, {
+    "Éducation": { t: "Budgets indexés à l'inflation (loi); écoles construites par le privé; loi 101 étendue à la FGA et à la FP", s: "horsliste", src: "lp-promesses-frechette" },
+    "Santé et services sociaux": { t: "Salles d'attente virtuelles; téléconsultation; +1 M d'heures de soins à domicile", s: "horsliste", src: "lactualite-salles" },
+    "Environnement et ressources naturelles": { t: "Quotas VE abolis temporairement; gaz de schiste à l'étude; carbone remboursé aux agriculteurs", s: "horsliste", src: "lp-promesses-frechette" },
+    "Transports et infrastructures": { t: "3e lien : abandon du tracé actuel, tracé à l'est, privé, péage", s: "horsliste", src: "lp-promesses-frechette" },
+    "Immigration": { t: "PEQ rouvert 2 ans avec clause de droits acquis", s: "horsliste", src: "lp-promesses-frechette" },
+    "Familles": { t: "Détaxe de produits courants (épicerie); taxe de bienvenue pour premiers acheteurs", s: "horsliste", src: "lp-promesses-frechette" }
+  });
+  Object.assign(VUE_GLOBALE.plq, {
+    "Environnement et ressources naturelles": { t: "Innovation verte et mobilité durable comme leviers (formulation du chef)", s: "horsliste", src: "ledroit-milliard" }
+  });
+  Object.assign(VUE_GLOBALE.plq["Santé et services sociaux"] ? {} : VUE_GLOBALE.plq, {});
+  VUE_GLOBALE.plq["Santé et services sociaux"] = { t: "Télémédecine 7/7; santé mentale priorité nationale; états généraux en éducation", s: "mixte", src: "ledroit-milliard" };
+  Object.assign(VUE_GLOBALE.pq, {
+    "Environnement et ressources naturelles": { t: "Plan 2026-2034 : cible GES 42,5 % d'ici 2034; budgets carbone; circularité 5 %", s: "officiel", src: "pq-plan-enviro" },
+    "Économie": { t: "Efficacité énergétique « prochaine Baie-James »; 3000-4000 $/an d'économies par ménage", s: "officiel", src: "pq-plan-enviro" },
+    "Transports et infrastructures": { t: "Passe mobilité 95 $/mois; rabais VE reconduit 1 an puis 4 ans de diminution", s: "officiel", src: "pq-plan-enviro" }
+  });
+  Object.assign(VUE_GLOBALE.qs, {
+    "Santé et services sociaux": { t: "Retrait de la loi 2 sur les médecins; réinvestissement en santé mentale", s: "horsliste", src: "lactualite-qs-loi2" }
+  });
+  Object.assign(VUE_GLOBALE.pcq, {
+    "Éducation": { t: "Les coupes de fonctionnaires excluraient le réseau de l'éducation (comptes rendus)", s: "horsliste", src: "lactualite-pcq" }
+  });
+  VUE_GLOBALE.pcq["Logement"] = { t: "Libéraliser la construction; Allocation-logement plutôt que HLM", s: "mixte", src: "lactualite-pcq" };
+  Object.assign(VUE_GLOBALE.pvq, {
+    "Éducation": { t: "Gratuité scolaire de la garderie à l'université (taxe de 1,5 % sur le capital des banques)", s: "officiel", src: "pvq-economie2022" },
+    "Économie": { t: "Paliers d'impôt resserrés >120 k$; tripler l'impôt des grandes entreprises; épiceries publiques", s: "officiel", src: "pvq-economie2022" },
+    "Environnement et ressources naturelles": { t: "Carbone industriel taxé; rationnement des fossiles; foresterie publique nationalisée", s: "officiel", src: "pvq-economie2022" },
+    "Transports et infrastructures": { t: "Nationalisation de tous les services de transport en commun; gratuité", s: "officiel", src: "pvq-economie2022" }
+  });
+  Object.assign(VUE_GLOBALE["climat-quebec"], {
+    "Santé et services sociaux": { t: "Décentralisation; virage prévention; cliniques d'infirmières 24-7; CHSLD publics", s: "officiel", src: "climat-programme2022" },
+    "Éducation": { t: "Crise climatique enseignée du primaire au postdoctorat", s: "officiel", src: "climat-programme2022" },
+    "Logement": { t: "Logements sociaux selon les besoins régionaux", s: "officiel", src: "climat-programme2022" },
+    "Immigration": { t: "Réfugiés climatiques; francisation obligatoire financée", s: "officiel", src: "climat-programme2022" }
+  });
+})();
+
+/* ==========================================================================
+   ENRICHISSEMENT no 3 — fiscalité et derniers thèmes principaux (24-25 août 2026)
+   ========================================================================== */
+Object.assign(SOURCES, {
+  "jdq-frechette-fiscalite": {
+    titre: "Pas de nouvelles baisses de taxes et d'impôt, dit Fréchette",
+    organisme: "Le Journal de Québec",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "7 août 2026",
+    dateConsultation: "25 août 2026",
+    url: "https://www.journaldequebec.com/2026-08-07/pas-de-baisses-de-taxes-et-impots-dit-frechette",
+    extrait: "« Ce n'est pas prévu qu'il y en ait », déclare Christine Fréchette au sujet de nouvelles baisses de taxes et d'impôt durant la campagne; l'article rappelle aussi que le PQ a annoncé en janvier une baisse d'impôt « historique » pour les PME.",
+    theme: "Partis — CAQ et PQ / Fiscalité",
+    statut: "horsliste", horsListe: true
+  },
+  "infolanaudiere-pq-erable": {
+    titre: "Fardeau fiscal : le Parti Québécois défend les producteurs d'érable du Québec",
+    organisme: "Infolaurentides/Infolanaudière (média local)",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "7 avril 2026",
+    dateConsultation: "25 août 2026",
+    url: "https://infolanaudiere.ca/fardeau-fiscal-le-parti-quebecois-defend-les-producteurs-derable-du-quebec/",
+    extrait: "Le PQ légiférerait pour interdire l'inclusion du contingent acéricole dans la valeur foncière d'une érablière; la proposition s'inscrit dans une série de mesures d'allègement du fardeau fiscal des PME.",
+    theme: "Parti — PQ / Fiscalité",
+    statut: "horsliste", horsListe: true
+  },
+  "ledevoir-education-2022": {
+    titre: "La priorité égarée (éditorial sur les plateformes 2022)",
+    organisme: "Le Devoir",
+    type: "Source médiatique de contexte (document 2022 — non confirmé pour 2026)",
+    datePublication: "26 septembre 2022",
+    dateConsultation: "25 août 2026",
+    url: "https://www.ledevoir.com/opinion/editoriaux/758815/engagements-electoraux-la-priorite-egaree",
+    extrait: "En 2022, « le Parti québécois et Québec solidaire [ont inscrit] noir sur blanc dans leurs plateformes le grand tabou du réseau scolaire québécois, soit le financement public des écoles privées et la ségrégation causée par les pratiques sélectives ». (Document 2022 : à revalider pour 2026.)",
+    theme: "Partis — PQ et QS / Éducation",
+    statut: "verifie"
+  }
+});
+
+(function () {
+  const parId = {};
+  PARTIS.forEach((p) => (parId[p.id] = p));
+  const E = (theme, titre, detail, objectif, echeance, cout, sourceId, datePublication, statut) => ({
+    theme, titre, detail, objectif, echeance, cout, sourceId, datePublication, statut
+  });
+
+  parId["caq"].engagements.push(
+    E("fiscalite", "Pas de nouvelles baisses de taxes ou d'impôt promises pour la campagne",
+      "Déclaration du 7 août 2026 (Le Journal de Québec, hors liste blanche) : « Ce n'est pas prévu qu'il y en ait. » Le parti rappelle les baisses d'impôt déjà accordées aux particuliers et aux entreprises.",
+      "Préserver les services offerts par l'État (motif rapporté)", "Non précisé", "Non précisé", "jdq-frechette-fiscalite", "7 août 2026", "horsliste")
+  );
+  parId["plq"].engagements.push(
+    E("fiscalite", "Allègement du fardeau fiscal (priorité « Économie » du site officiel)",
+      "Selon le site officiel : la priorité Économie « débute par l'allègement de leur fardeau fiscal » (entrepreneurs et PME). Une « révision des taux d'imposition » est aussi évoquée par des commentateurs (source hors liste blanche, à confirmer).",
+      "Non précisé", "Non précisé", "Non précisé", "src-plq", "Consulté le 23 août 2026", "officiel")
+  );
+  parId["pq"].engagements.push(
+    E("fiscalite", "Baisse d'impôt « historique » pour les PME (janvier 2026); contingent acéricole exclu de la valeur foncière",
+      "Selon Le Journal de Québec (hors liste blanche) : le PQ a annoncé en janvier 2026 une baisse d'impôt « historique » pour les PME. En avril 2026, le PQ propose aussi d'interdire l'inclusion du contingent acéricole dans la valeur foncière des érablières.",
+      "Alléger le fardeau fiscal des PME (formulation du parti)", "Non précisé", "Non précisé", "jdq-frechette-fiscalite", "7 août 2026", "horsliste"),
+    E("education", "Financement public des écoles privées et pratiques sélectives (position 2022, à revalider pour 2026)",
+      "Selon un éditorial du Devoir (2022), la plateforme péquiste de 2022 inscrivait la question du financement public des écoles privées et des pratiques sélectives. Aucun document 2026 équivalent n'a été trouvé dans les sources consultées à ce jour.",
+      "Non précisé", "Non précisé", "Non précisé", "ledevoir-education-2022", "26 septembre 2022", "media")
+  );
+  parId["climat-quebec"].engagements.push(
+    E("economie-cout", "Fin du mazout avec aide financière; transport en commun gratuit (mesures réduisant les dépenses des ménages)",
+      "Programme officiel (2022) : mettre fin à l'utilisation du mazout pour le chauffage résidentiel (avec soutien) et offrir le transport en commun gratuit; ces mesures réduisent les dépenses des ménages. Voir aussi les propos de 2023 sur la conversion des chauffages (hors liste blanche).",
+      "Réduire les dépenses des ménages et les GES (formulation du programme)", "Premier mandat (formulation du programme)", "Non précisé", "climat-programme2022", "23 avril 2022", "officiel")
+  );
+
+  Object.assign(VUE_GLOBALE.caq, { "Mode de scrutin": null });
+  VUE_GLOBALE.caq["Économie"] = { t: "Coût de la vie priorité no 1; détaxe épicerie; pas de nouvelle baisse d'impôt promise", s: "horsliste", src: "jdq-frechette-fiscalite" };
+  Object.assign(VUE_GLOBALE.plq, { "Économie": { t: "Allègement fiscal PME; marchés publics; révision des taux évoquée (à confirmer)", s: "mixte", src: "src-plq" } });
+  Object.assign(VUE_GLOBALE.pq, {
+    "Éducation": { t: "Question du financement des écoles privées (plateforme 2022, à revalider)", s: "media", src: "ledevoir-education-2022" },
+    "Économie": { t: "Efficacité énergétique « Baie-James »; baisse d'impôt PME (janv. 2026)", s: "mixte", src: "jdq-frechette-fiscalite" }
+  });
+  VUE_GLOBALE["climat-quebec"]["Économie"] = { t: "Fin du mazout avec aide; transport collectif gratuit (dépenses des ménages)", s: "officiel", src: "climat-programme2022" };
 })();
