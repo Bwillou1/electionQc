@@ -76,11 +76,23 @@
         return '<span class="etiquette etiquette-media">Déclaration rapportée — vérification complémentaire</span>';
       case "mixte":
         return '<span class="etiquette etiquette-media">Document officiel + compte rendu médiatique</span>';
+      case "horsliste":
+        return '<span class="etiquette etiquette-attention">' + iconeAttention() + " Source hors liste blanche — vérification requise</span>";
       case "maquette":
         return '<span class="etiquette etiquette-maquette">Exemple de maquette — contenu fictif</span>';
       default:
         return '<span class="etiquette">Statut : ' + esc(statut || NON_PRECISE) + "</span>";
     }
+  }
+
+  function iconeAttention() {
+    return (
+      '<svg class="icone-attention" viewBox="0 0 24 24" role="img" aria-label="Information issue d\u2019une source hors de la liste blanche : vérification requise" focusable="false">' +
+      '<path d="M12 3.1 22.2 20.4H1.8Z" fill="currentColor"/>' +
+      '<rect x="11" y="9.2" width="2" height="6" rx="1" fill="#fff"/>' +
+      '<rect x="11" y="16.6" width="2" height="2.1" rx="1.05" fill="#fff"/>' +
+      "</svg>"
+    );
   }
 
   function sourceFicheHTML(id, compact) {
@@ -396,7 +408,7 @@
       "<td>" + esc(p.autorisation) + "</td>" +
       "<td>" + (p.deputes > 0 ? p.deputes : "0") + "</td>" +
       "<td>" + (p.siteOfficiel ? '<a href="' + esc(p.siteOfficiel) + '" rel="noopener" target="_blank">Site officiel</a>' : '<span class="non-precise">Non précisé</span>') + "</td>" +
-      "<td>" + (p.fiche === "complete" ? "Fiche détaillée (documents consultés)" : "Fiche de base (registre)") + "</td>" +
+      "<td>" + (p.fiche === "complete" ? "Fiche détaillée (documents consultés)" : (p.engagements || []).some((e) => e.statut && e.statut !== "non-precise") ? "Fiche documentée (partielle)" : "Fiche de base (registre)") + "</td>" +
       "</tr>"
     ).join("");
     const themesRef =
@@ -514,6 +526,11 @@
 
       '<section class="carte" style="margin-bottom:20px"><h2 style="font-size:1.1rem">Description officielle</h2>' + descriptionBloc + "</section>" +
       plateforme +
+      "<h2>Vue globale</h2>" +
+      '<p class="encadre encadre-info" style="margin:0 0 14px">Synthèse des 16 thèmes de comparaison pour ce parti. L\u2019icône ' + iconeAttention() +
+      " signale une information issue d'une source hors de la liste blanche (vérification requise). Voir aussi la <a href='#/vue-globale'>vue globale de tous les partis</a>.</p>" +
+      '<div class="comparateur-grille" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">' +
+      vueGlobalePartiHTML(p.id) + "</div>" +
       "<h2>Thèmes</h2>" +
       '<p class="encadre encadre-info" style="margin:0 0 14px">La structure est identique pour tous les partis. Lorsqu\u2019une donnée n\u2019est pas disponible, la mention « Non précisé » est affichée plutôt qu\u2019une estimation.</p>' +
       themesHTML +
@@ -524,9 +541,11 @@
   }
 
   function engagementHTML(p, themeNom, e) {
+    const src = SOURCES[e.sourceId];
+    const icone = src && src.horsListe ? iconeAttention() + " " : "";
     const champs =
       "<dl>" +
-      "<dt>Position ou engagement déclaré</dt><dd>" + esc(e.detail || e.titre) + "</dd>" +
+      "<dt>Position ou engagement déclaré</dt><dd>" + icone + esc(e.detail || e.titre) + "</dd>" +
       "<dt>Objectif annoncé</dt><dd>" + esc(e.objectif || NON_PRECISE) + "</dd>" +
       "<dt>Échéancier</dt><dd>" + esc(e.echeance || NON_PRECISE) + "</dd>" +
       "<dt>Coût ou financement</dt><dd>" + esc(e.cout || NON_PRECISE) + "</dd>" +
@@ -543,6 +562,48 @@
       : "";
     return (
       '<div class="engagement"><p class="engagement-titre">' + esc(e.titre) + "</p>" + champs + sourceLigne + provenance + "</div>"
+    );
+  }
+
+  /* ----- Vue globale (synthèse des 16 thèmes pour un parti) ----- */
+  function vueGlobalePartiHTML(pid) {
+    const v = (typeof VUE_GLOBALE !== "undefined" && VUE_GLOBALE[pid]) || {};
+    return THEMES_COMPARATEUR.map((theme) => {
+      const c = v[theme];
+      const corps = c
+        ? '<p style="margin:6px 0 0;font-size:.9rem">' +
+          (SOURCES[c.src] && SOURCES[c.src].horsListe ? iconeAttention() + " " : "") +
+          esc(c.t) +
+          '<br>' + statutEtiquette(c.s) +
+          (c.src ? ' <button type="button" class="btn btn-texte btn-petit" data-action="voir-source" data-source="' + c.src + '">Source</button>' : "") +
+          "</p>"
+        : '<p class="non-precise" style="margin:6px 0 0;font-size:.9rem">' + NON_PRECISE + "</p>";
+      return '<div class="carte" style="padding:12px 14px"><strong style="font-size:.85rem">' + esc(theme) + "</strong>" + corps + "</div>";
+    }).join("");
+  }
+
+  function pageVueGlobale() {
+    const partis = PARTIS.slice().sort((a, b) => a.nomOfficiel.localeCompare(b.nomOfficiel, "fr"));
+    const sections = partis.map((p) => {
+      const v = VUE_GLOBALE[p.id] || {};
+      const n = Object.keys(v).length;
+      return (
+        '<details class="accordeon"><summary><span style="display:inline-flex;gap:10px;align-items:center"><span class="point-parti" style="--accent:' + p.accent + '"></span>' +
+        esc(p.nomCourt) + " — " + (n ? n + " thème(s) documenté(s)" : "aucun thème documenté pour l'instant") + "</span></summary>" +
+        '<div class="accordeon-corps"><p style="font-size:.85rem;color:var(--texte-3)">Vue globale par thème (structure identique pour les 20 partis; aucune hiérarchie). ' +
+        iconeAttention() + ' = source hors liste blanche, vérification requise. <a href="#/parti/' + p.id + '">Fiche complète</a>.</p>' +
+        '<div class="comparateur-grille" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">' +
+        vueGlobalePartiHTML(p.id) + "</div></div></details>"
+      );
+    }).join("");
+    return (
+      "<h1>Vue globale des partis</h1>" +
+      '<section class="encadre encadre-avertissement" role="note"><p style="margin:0"><strong>Aucun classement, aucun score, aucune recommandation.</strong> Cette page juxtapose, pour chacun des 20 partis autorisés, les informations documentées thème par thème. Ce qui n\u2019a pas été trouvé est affiché « Non précisé ».</p></section>' +
+      '<p>Légende : <span class="etiquette etiquette-verifie">Document officiel du parti</span> ' +
+      '<span class="etiquette etiquette-media">Source médiatique de contexte</span> ' +
+      '<span class="etiquette etiquette-attention">' + iconeAttention() + " Source hors liste blanche — vérification requise</span></p>" +
+      "<p>La liste blanche du projet comprend : Élections Québec, les sites officiels des partis, les lois et organismes publics, ainsi que QC125, Radio-Canada et Le Devoir pour le contexte. Toute autre source est signalée par l'icône d'attention.</p>" +
+      sections
     );
   }
 
@@ -642,6 +703,8 @@
       "<li><strong>Sources médiatiques de contexte</strong> (Radio-Canada, Le Devoir, QC125) : uniquement pour le contexte, la chronologie ou la vérification complémentaire; elles ne remplacent jamais les documents officiels.</li>" +
       "<li><strong>Réseaux sociaux et blogues</strong> : non utilisés comme sources principales. Une publication officielle ne peut servir que de source d'image ou de déclaration directe, avec lien, date, identification de la source et vérification du compte.</li>" +
       "</ol>" +
+      '<p>Lorsqu\u2019une information provient d\u2019une source <strong>hors de la liste blanche</strong> (par exemple un média non référencé dans le cahier des charges ou une encyclopédie), elle est tout de même affichée — pour que rien ne manque — mais signalée par l\u2019icône d\u2019attention ' +
+      iconeAttention() + " « Source hors liste blanche — vérification requise ». La <a href='#/vue-globale'>vue globale</a> présente cette signalétique pour chacun des 20 partis.</p>" +
 
       "<h2>2. Classement des engagements</h2>" +
       "<p>Chaque engagement documenté est classé dans les thèmes de la fiche (6 thèmes principaux et 10 secteurs complémentaires). Le comparateur du mode avancé utilise 16 thèmes transversaux. L'intelligence artificielle peut aider à classer, résumer et reformuler, mais elle n'est jamais présentée comme l'autorité de référence.</p>" +
@@ -774,6 +837,7 @@
     accueil: { titre: "Accueil", rendu: pageAccueil },
     partis: { titre: "Partis politiques", rendu: pagePartis },
     "autres-partis": { titre: "Autres partis", rendu: pageAutresPartis },
+    "vue-globale": { titre: "Vue globale", rendu: pageVueGlobale },
     comparateur: { titre: "Comparateur avancé", rendu: pageComparateur },
     methodologie: { titre: "Méthodologie", rendu: pageMethodologie },
     sources: { titre: "Sources", rendu: pageSources },

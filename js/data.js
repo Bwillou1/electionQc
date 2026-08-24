@@ -1380,3 +1380,591 @@ const LICENCES = [
     restrictions: "Aucune dépendance externe."
   }
 ];
+
+/* ==========================================================================
+   ENRICHISSEMENT — recherches complémentaires du 24 août 2026.
+   Les sources « horsListe » ne font pas partie de la liste blanche du
+   cahier des charges : elles sont affichées avec une icône d'attention
+   « vérification requise ». Aucune information n'est inventée.
+   ========================================================================== */
+Object.assign(SOURCES, {
+  "lp-itinerance": {
+    titre: "Itinérance : ce que proposent les partis",
+    organisme: "La Presse",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "15 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.lapresse.ca/actualites/gatineau/la-ville-qui-repense-la-lutte-contre-l-itinerance/2026-08-15/itinerance/ce-que-proposent-les-partis.php",
+    extrait: "CAQ : plan national de lutte contre l'itinérance à venir, 28 M$ pour trois régions, élargissement du Programme de supplément au loyer, engagement annuel d'un « minimum » de 4000 personnes sorties de la rue. PQ : bonifier les ressources en toxicomanie, moderniser la Loi sur l'aide aux personnes et aux familles, réduire la judiciarisation. PCQ : déréglementer la construction, plus de professionnels en santé.",
+    theme: "Habitation / santé — plusieurs partis",
+    statut: "horsliste", horsListe: true
+  },
+  "jdq-frechette": {
+    titre: "Précampagne : Christine Fréchette met le paquet sur l'économie et le coût de la vie",
+    organisme: "Le Journal de Québec",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "10 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.journaldequebec.com/2026/08/10/en-video--precampagne-electorale-christine-frechette-met-le-paquet-sur-leconomie-et-le-cout-de-la-vie",
+    extrait: "Trois publicités de précampagne axées sur le coût de la vie, la sécurité économique et l'écoute des citoyens; objectif affiché : « alléger le fardeau des Québécois pour faire avancer le Québec ».",
+    theme: "Parti — CAQ / Économie",
+    statut: "horsliste", horsListe: true
+  },
+  "tva-frechette": {
+    titre: "Annonces du gouvernement Fréchette (remboursement de la taxe de bienvenue, etc.)",
+    organisme: "TVA Nouvelles",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "23 mai 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.tvanouvelles.ca/2026/05/23/frechette-mise-sur-le-ch-pour-fouetter-ses-troupes-en-view-des-elections",
+    extrait: "Le gouvernement Fréchette promet de faire du coût de la vie sa « priorité numéro un »; annonce du remboursement de la « taxe de bienvenue » (environ 100 M$; environ 50 $ par ménage, selon TVA).",
+    theme: "Parti — CAQ / Coût de la vie",
+    statut: "horsliste", horsListe: true
+  },
+  "noovo-pcq": {
+    titre: "En route vers les élections : que propose le PCQ de Duhaime ?",
+    organisme: "Noovo Info",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "19 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.noovo.info/nouvelles/politique/elections-quebec/article/en-route-vers-les-elections-que-propose-le-pcq-de-duhaime/",
+    extrait: "Réduction significative de la taxe de consommation; retrait du marché du carbone; déficit zéro en quatre ans; gel permanent des embauches et réduction de la fonction publique de 5,6 % par année par attrition; maintien des infrastructures de 65 % à 75-80 % des investissements; PPP « bien encadrés »; recours au privé « sans frais pour le patient lorsque les délais sont déraisonnables ».",
+    theme: "Parti — PCQ / Plateforme",
+    statut: "horsliste", horsListe: true
+  },
+  "jdq-pcq": {
+    titre: "Éric Duhaime mise sur la famille et un virage autonomiste",
+    organisme: "Le Journal de Québec",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "19 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.journaldequebec.com/2026/08/19/duhaime-mise-sur-la-famille-et-un-virage-autonomiste-dans-la-plateforme-electorale-du-parti-conservateur",
+    extrait: "Financer directement les enfants plutôt que les services de garde subventionnés; comme le Parti québécois, le PCQ abolirait Santé Québec; accroître les soins à domicile.",
+    theme: "Parti — PCQ / Familles et santé",
+    statut: "horsliste", horsListe: true
+  },
+  "ledevoir-pcq2": {
+    titre: "Les conservateurs présentent une plateforme autonomiste et nataliste",
+    organisme: "Le Devoir",
+    type: "Source médiatique de contexte",
+    datePublication: "19 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.ledevoir.com/politique/quebec/1002515/conservateurs-presentent-plateforme-autonomiste-nataliste",
+    extrait: "Constitution québécoise, hymne national, « charte pour l'autonomie » avec les autres provinces, chantier sur la citoyenneté québécoise; augmenter les redevances versées aux territoires; réviser le régime forestier dès la première année; sommet du monde municipal; faciliter regroupements municipaux et défusions; libéraliser la construction.",
+    theme: "Parti — PCQ / Plateforme",
+    statut: "verifie"
+  },
+  "src-pvq2026": {
+    titre: "Priorités 2026 du Parti vert du Québec (blogue officiel)",
+    organisme: "Parti Vert du Québec",
+    type: "Source officielle du parti",
+    datePublication: "Annonces 2026 (consultées le 24 août 2026)",
+    dateConsultation: "24 août 2026",
+    url: "https://www.pvq.qc.ca/en/blog-2/",
+    extrait: "Priorités 2026 : baisse des loyers de 5 % par année pendant quatre ans; réseau public d'épiceries « Alimentation Québec »; soins dentaires et optométriques gratuits; décriminalisation de toutes les drogues et financement de la réduction des risques; gratuité du transport en commun (ex. : 25 M$ pour la STS de Saguenay).",
+    theme: "Parti — PVQ",
+    statut: "verifie"
+  },
+  "monthetford-pvq": {
+    titre: "Le Parti Vert du Québec propose des épiceries publiques",
+    organisme: "MonThetford (média local)",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "30 mars 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://monthetford.com/2026-03-30/le-parti-vert-du-quebec-veut-faire-entendre-sa-voix-et-propose-des-epiceries-publiques/",
+    extrait: "Budget de 10 milliards de dollars; entre 150 et 250 magasins Alimentation Québec; livraison à domicile gratuite; approvisionnement auprès des producteurs locaux; cheffe adjointe : Halimatou Bah.",
+    theme: "Parti — PVQ / Alimentation",
+    statut: "horsliste", horsListe: true
+  },
+  "climat-tes": {
+    titre: "Martine Ouellet choisit Champlain et s'engage contre TES Canada",
+    organisme: "Climat Québec (site officiel)",
+    type: "Source officielle du parti",
+    datePublication: "3 avril 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://climat.quebec/2026-04-03/martine-ouellet-choisit-champlain-lance-un-mouvement-dans-10-regions-du-quebec-et-annonce-15-candidatures/",
+    extrait: "Engagement « clair et sans équivoque : utiliser toutes les tribunes et tous les moyens à sa disposition pour que le projet TES Canada ne voie pas le jour »; mouvement dans 10 régions; 15 candidatures annoncées.",
+    theme: "Parti — Climat Québec / Énergie",
+    statut: "verifie"
+  },
+  "pressegauche-climat": {
+    titre: "Entrevue : Martine Ouellet en campagne pour Climat Québec",
+    organisme: "Presse gauchiste (site militant)",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "Publié en 2023 (propos repris; à revalider pour 2026)",
+    dateConsultation: "24 août 2026",
+    url: "https://www.pressegauche.org/Martine-Ouellet-en-campagne-electorale-pour-Climat-Quebec-dans-Jean-Talon",
+    extrait: "Transport en commun local et régional gratuit; conversion des chauffages au gaz vers l'électricité ou la géothermie avec aide financière; « Constitution transitoire de la République du Québec » dès l'élection d'une majorité de députés indépendantistes.",
+    theme: "Parti — Climat Québec",
+    statut: "horsliste", horsListe: true
+  },
+  "blocpot-site": {
+    titre: "Site officiel du Bloc pot",
+    organisme: "Bloc pot",
+    type: "Source officielle du parti",
+    datePublication: "Site consulté le 24 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.blocpot.qc.ca/contact",
+    extrait: "Site officiel du parti (coordonnées du chef Jean-Patrick Berthiaume).",
+    theme: "Parti — Bloc pot",
+    statut: "verifie"
+  },
+  "latribune-blocpot": {
+    titre: "Le chef du Bloc pot arrive en parachute",
+    organisme: "La Tribune (archives 2018)",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "10 septembre 2018",
+    dateConsultation: "24 août 2026",
+    url: "https://www.latribune.ca/actualites/le-fil-groupe-capitales-medias/le-chef-du-bloc-pot-arrive-en-parachute-ed751c68a7359371fa09c3bdad7df9bb",
+    extrait: "« Nous travaillons pour que toutes les charges relatives au cannabis soient enlevées du Code criminel et pour que cesse l'ostracisme envers ceux qui consomment de la marijuana. »",
+    theme: "Parti — Bloc pot",
+    statut: "horsliste", horsListe: true
+  },
+  "rc-parti-nul": {
+    titre: "Le Parti nul veut faire compter les votes annulés",
+    organisme: "Radio-Canada",
+    type: "Source médiatique de contexte",
+    datePublication: "28 août 2018",
+    dateConsultation: "24 août 2026",
+    url: "https://ici.radio-canada.ca/ohdio/premiere/emissions/gravel-le-matin/segments/entrevue/84771/parti-nul-renaud-blais-politique-invalide-vote-annule",
+    extrait: "« Son programme est simple : faire compter les bulletins de vote annulés. »",
+    theme: "Parti — Parti nul",
+    statut: "verifie"
+  },
+  "rc-libertarien": {
+    titre: "Le défi de faire campagne pour les partis émergents (Parti libertarien)",
+    organisme: "Radio-Canada",
+    type: "Source médiatique de contexte",
+    datePublication: "15 septembre 2022",
+    dateConsultation: "24 août 2026",
+    url: "https://ici.radio-canada.ca/nouvelle/1915178/parti-libertarien-climat-quebec",
+    extrait: "La formation « veut réduire au minimum la taille de l'État »; « réduire le taux d'imposition de façon maximale », selon son chef.",
+    theme: "Parti — Parti libertarien",
+    statut: "verifie"
+  },
+  "quebecinnovant-site": {
+    titre: "Site officiel de Québec innovant",
+    organisme: "Québec innovant",
+    type: "Source officielle du parti",
+    datePublication: "Site consulté le 24 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.quebecinnovant.org/",
+    extrait: "« Québec Innovant est un nouveau parti politique qui propose une réelle alternative à la façon de faire de la politique »; objectifs : « La transformation du système politique pour rendre notre démocratie plus représentative, participative et saine. »",
+    theme: "Parti — Québec innovant",
+    statut: "verifie"
+  },
+  "ledevoir-qi": {
+    titre: "Notre démocratie a urgemment besoin de rénovations (libre opinion, Québec innovant)",
+    organisme: "Le Devoir",
+    type: "Source médiatique de contexte",
+    datePublication: "28 septembre 2023",
+    dateConsultation: "24 août 2026",
+    url: "https://www.ledevoir.com/opinion/libre-opinion/798930/libre-opinion-notre-democratie-urgemment-besoin-renovations",
+    extrait: "Le parti est né d'un constat sur la représentativité : des partis ayant recueilli 57 % des votes n'ont cumulé que 28 % des sièges; réforme du mode de scrutin visée.",
+    theme: "Parti — Québec innovant / Mode de scrutin",
+    statut: "verifie"
+  },
+  "jdq-ppq": {
+    titre: "Le Parti populaire du Québec fait son entrée sur la scène politique",
+    organisme: "Le Journal de Québec",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "10 janvier 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.journaldequebec.com/2026-01-10/le-parti-populaire-du-quebec-fait-son-entree-sur-la-scene-politique-quebecoise",
+    extrait: "Parti autorisé le 9 janvier 2026, dirigé par Sylvain Pariseau, ancien candidat du Parti populaire du Canada; le parti entend inscrire la lutte contre l'« immigration de masse » à sa plateforme et remet en avant des positions anti-vaccination (propos rapportés).",
+    theme: "Parti — Parti populaire du Québec",
+    statut: "horsliste", horsListe: true
+  },
+  "wiki-culinaire": {
+    titre: "Parti culinaire du Québec (article encyclopédique)",
+    organisme: "Wikipédia (vérification croisée)",
+    type: "Vérification complémentaire (hors liste blanche)",
+    datePublication: "Article modifié en continu",
+    dateConsultation: "24 août 2026",
+    url: "https://en.wikipedia.org/wiki/Parti_culinaire_du_Qu%C3%A9bec",
+    extrait: "Idéologie : création d'une « gastronocratie »; Ministère de la Gastronomie; exemption de TVQ pour les restaurants artisanaux; amélioration des repas dans les hôpitaux et écoles; fin du commerce le dimanche.",
+    theme: "Parti — Parti culinaire",
+    statut: "horsliste", horsListe: true
+  },
+  "communiste-site": {
+    titre: "Site officiel du Parti communiste du Québec",
+    organisme: "Parti communiste du Québec",
+    type: "Source officielle du parti",
+    datePublication: "Site consulté le 24 août 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://particommunisteduquebec.ca/a-propos/",
+    extrait: "Le parti défend que « la lutte des classes demeure l'élément central de la politique québécoise » et vise une société socialiste.",
+    theme: "Parti — Parti communiste du Québec",
+    statut: "verifie"
+  },
+  "communiste-ca": {
+    titre: "Conférence de presse : les communistes exigent la fin de l'économie de guerre",
+    organisme: "Parti communiste du Canada (organisation sœur)",
+    type: "Source officielle d'une organisation sœur",
+    datePublication: "31 juillet 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://communist-party.ca/statements/",
+    extrait: "Adrien Welsh, secrétaire national du Parti communiste du Québec, a tenu une conférence de presse contre « l'économie de guerre » et le budget militaire fédéral.",
+    theme: "Parti — Parti communiste du Québec",
+    statut: "verifie"
+  },
+  "rc-pape": {
+    titre: "Parti cherche candidat pour éviter disparition (PAPE)",
+    organisme: "Radio-Canada",
+    type: "Source médiatique de contexte",
+    datePublication: "10 juillet 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://ici.radio-canada.ca/nouvelle/2267908/parti-acces-propriete-equite-candidats",
+    extrait: "Le PAPE (créé en 2021) n'a jamais présenté d'autres candidats que son chef; il doit présenter au moins deux candidats pour conserver son autorisation.",
+    theme: "Parti — Parti accès propriété et équité",
+    statut: "verifie"
+  },
+  "courrierdusud-pape": {
+    titre: "Marie-Victorin : Shawn Lalande McLean prône un modèle pour la mixité de propriétaires",
+    organisme: "Le Courrier du Sud",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "17 janvier 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://lecourrierdusud.ca/marie-victorin-shawn-lalande-mcclean-prone-un-modele-pour-la-mixite-de-proprietaires/",
+    extrait: "Le chef du PAPE prône « un investissement pour la construction massive de maisons en rangée », avec un « effet domino certain sur l'accessibilité aux logements ».",
+    theme: "Parti — PAPE / Habitation",
+    statut: "horsliste", horsListe: true
+  },
+  "metro-pmlq": {
+    titre: "Christine Dandenault pour le Parti marxiste-léniniste",
+    organisme: "Journal Métro (archives 2014)",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "28 mars 2014",
+    dateConsultation: "24 août 2026",
+    url: "http://journalmetro.com/local/hochelaga-maisonneuve/actualites/668253/christine-dandenault-pour-le-parti-marxiste-leniniste/",
+    extrait: "Programme cité : « pour un État indépendant et souverain du Québec, pour une constitution moderne et le renouveau démocratique, pour une nouvelle direction de l'économie afin de garantir le bien-être du peuple ».",
+    theme: "Parti — PMLQ",
+    statut: "horsliste", horsListe: true
+  },
+  "monthetford-umq": {
+    titre: "Guillaume Tremblay réélu président de l'UMQ",
+    organisme: "MonThetford (média local)",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "14 mai 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://monthetford.com/2026-05-14/guillaume-tremblay-reelu-president-de-lumq-et-le-maire-marc-alexandre-brousseau-a-l-executif/",
+    excerptHack: true,
+    extrait: "Le chef de Présence Québec, Guillaume Tremblay, est maire de Mascouche et président de l'Union des municipalités du Québec.",
+    theme: "Parti — Présence Québec",
+    statut: "horsliste", horsListe: true
+  },
+  "ctv-savard": {
+    titre: "Bloc Québécois MP Simon-Pierre Savard-Tremblay confirms switch to Parti Québécois",
+    organisme: "CTV News / La Presse Canadienne",
+    type: "Source médiatique hors liste blanche",
+    datePublication: "29 mai 2026",
+    dateConsultation: "24 août 2026",
+    url: "https://www.ctvnews.ca/montreal/article/bloc-quebecois-mp-simon-pierre-savard-tremblay-confirms-switch-to-parti-quebecois/",
+    extrait: "Le député fédéral Simon-Pierre Savard-Tremblay quitte le Bloc québécois pour être candidat du Parti québécois aux élections provinciales.",
+    theme: "Parti — PQ / Candidatures",
+    statut: "horsliste", horsListe: true
+  }
+});
+
+/* ----- Sites officiels découverts pour des partis mineurs ----- */
+(function () {
+  const parId = {};
+  PARTIS.forEach((p) => (parId[p.id] = p));
+
+  parId["bloc-pot"].siteOfficiel = "https://www.blocpot.qc.ca/";
+  parId["pmlq"].siteOfficiel = "http://www.pmlq.qc.ca/";
+  parId["pcq-communiste"].siteOfficiel = "https://particommunisteduquebec.ca/";
+  parId["quebec-innovant"].siteOfficiel = "https://www.quebecinnovant.org/";
+
+  /* ----- Descriptions documentées (structure identique) ----- */
+  parId["bloc-pot"].description = {
+    formulation: "Selon les sources consultées :",
+    texte: "Parti monotématique fondé en 1998 autour de la légalisation et de la décriminalisation du cannabis : « Nous travaillons pour que toutes les charges relatives au cannabis soient enlevées du Code criminel et pour que cesse l'ostracisme envers ceux qui consomment de la marijuana » (propos du chef rapportés en 2018).",
+    sourceId: "latribune-blocpot"
+  };
+  parId["parti-nul"].description = {
+    formulation: "Selon Radio-Canada :",
+    texte: "« Son programme est simple : faire compter les bulletins de vote annulés. » Le parti encourage les électeurs qui ne se reconnaissent dans aucun parti à exprimer un vote nul comptabilisé.",
+    sourceId: "rc-parti-nul"
+  };
+  parId["parti-libertarien"].description = {
+    formulation: "Selon Radio-Canada :",
+    texte: "Formation qui « veut réduire au minimum la taille de l'État » et « réduire le taux d'imposition de façon maximale », selon les propos de son chef rapportés par Radio-Canada.",
+    sourceId: "rc-libertarien"
+  };
+  parId["presence-quebec"].description = {
+    formulation: "Selon les sources consultées :",
+    texte: "Parti dirigé par Guillaume Tremblay, maire de Mascouche et président de l'Union des municipalités du Québec. Le programme détaillé n'a pas été trouvé dans les sources consultées.",
+    sourceId: "monthetford-umq"
+  };
+  parId["quebec-innovant"].description = {
+    formulation: "Selon le site officiel du parti :",
+    texte: "« Un nouveau parti politique qui propose une réelle alternative à la façon de faire de la politique », visant « la transformation du système politique pour rendre notre démocratie plus représentative, participative et saine ».",
+    sourceId: "quebecinnovant-site"
+  };
+  parId["ppq"].description = {
+    formulation: "Selon les sources consultées (propos rapportés) :",
+    texte: "Parti créé en janvier 2026 par Sylvain Pariseau, ancien candidat du Parti populaire du Canada; il entend inscrire à sa plateforme la lutte contre l'« immigration de masse » et remet en avant des positions anti-vaccination. Ces positions sont rapportées par des sources hors liste blanche : vérification requise.",
+    sourceId: "jdq-ppq"
+  };
+  parId["parti-culinaire"].description = {
+    formulation: "Selon les sources consultées :",
+    texte: "Parti fondé en 2018 par le chef Jean-Louis Thémis, visant une « gastronocratie » : créer un Ministère de la Gastronomie, exempter de TVQ les restaurants artisanaux, améliorer les repas dans les hôpitaux et les écoles.",
+    sourceId: "wiki-culinaire"
+  };
+  parId["pcq-communiste"].description = {
+    formulation: "Selon le site officiel du parti :",
+    texte: "Le parti défend que « la lutte des classes demeure l'élément central de la politique québécoise »; en juillet 2026, son secrétaire national Adrien Welsh a exigé « la fin de l'économie de guerre » (conférence de presse avec le Parti communiste du Canada).",
+    sourceId: "communiste-site"
+  };
+  parId["paq-quebec-debout"].description = {
+    formulation: "Selon les sources consultées :",
+    texte: "Le Parti accès propriété et équité prône « un investissement pour la construction massive de maisons en rangée » afin d'améliorer l'accès à la propriété (propos du chef rapportés en janvier 2026).",
+    sourceId: "courrierdusud-pape"
+  };
+  parId["pmlq"].description = {
+    formulation: "Selon les sources consultées :",
+    texte: "Parti d'orientation marxiste-léniniste; programme cité : « pour un État indépendant et souverain du Québec, pour une constitution moderne et le renouveau démocratique, pour une nouvelle direction de l'économie afin de garantir le bien-être du peuple ».",
+    sourceId: "metro-pmlq"
+  };
+  parId["democratie-directe"].description = {
+    formulation: "Selon les sources consultées :",
+    texte: "Parti dont l'orientation déclarée est la démocratie directe (références encyclopédiques; hors liste blanche : vérification requise).",
+    sourceId: "wiki-liste-2026"
+  };
+  parId["equipe-autonomiste"].description = {
+    formulation: "Selon les sources consultées :",
+    texte: "Parti dont l'orientation déclarée est l'autonomisme québécois (références encyclopédiques; hors liste blanche : vérification requise).",
+    sourceId: "wiki-liste-2026"
+  };
+
+  /* ----- Engagements documentés supplémentaires ----- */
+  const E = (theme, titre, detail, objectif, echeance, cout, sourceId, datePublication, statut) => ({
+    theme, titre, detail, objectif, echeance, cout, sourceId, datePublication, statut
+  });
+
+  parId["caq"].engagements = (parId["caq"].engagements || []).concat([
+    E("economie-cout", "Coût de la vie : « priorité numéro un »",
+      "En précampagne, la CAQ axe ses messages sur le coût de la vie, la sécurité économique et l'écoute des citoyens; objectif affiché : « alléger le fardeau des Québécois ». Annonce gouvernementale du remboursement de la « taxe de bienvenue » (environ 100 M$; environ 50 $ par ménage selon TVA). Sources hors liste blanche : vérification requise.",
+      "« Alléger le fardeau des Québécois » (formulation rapportée)", "Non précisé", "Environ 100 M$ (selon TVA, à confirmer)", "jdq-frechette", "10 août 2026", "horsliste"),
+    E("habitation", "Plan national de lutte contre l'itinérance",
+      "La CAQ s'engage à élaborer un plan national de lutte contre l'itinérance; 28 M$ annoncés pour trois régions (Outaouais, Capitale-Nationale, Montréal); élargissement du Programme de supplément au loyer; engagement annuel d'un « minimum » de 4000 personnes sorties de la rue. Source hors liste blanche : vérification requise.",
+      "Non précisé", "Engagements de campagne annoncés", "28 M$ (selon La Presse, à confirmer)", "lp-itinerance", "15 août 2026", "horsliste")
+  ]);
+
+  parId["pq"].engagements = (parId["pq"].engagements || []).concat([
+    E("sante", "Abolition de Santé Québec : économies de 40 à 100 M$ par année",
+      "Premier volet du plan santé (21 août 2026) : abolir Santé Québec et réinvestir les sommes économisées (au moins 40 M$, voire jusqu'à 100 M$ par année selon La Presse) dans les soins directs, dont le renforcement de la première ligne via les CLSC.",
+      "Réinvestir dans les soins directs à la population", "Non précisé", "40 à 100 M$/an d'économies (chiffre rapporté par La Presse; communiqué officiel pour l'abolition)", "src-pq", "21 août 2026", "officiel"),
+    E("securite", "Itinérance : moderniser la Loi sur l'aide aux personnes et aux familles",
+      "Selon La Presse (hors liste blanche) : améliorer l'accès et bonifier les ressources en toxicomanie, moderniser la Loi sur l'aide aux personnes et aux familles, encourager la cohabitation sociale et réduire la judiciarisation des personnes en situation d'itinérance.",
+      "Non précisé", "Non précisé", "Non précisé", "lp-itinerance", "15 août 2026", "horsliste")
+  ]);
+  parId["pq"].autreDocumente = {
+    texte: "Candidature : le député fédéral Simon-Pierre Savard-Tremblay a annoncé le 29 mai 2026 qu'il briguerait l'investiture du PQ (source hors liste blanche). Slogan national : « Le choix de la confiance ». Engagement : ne pas tenir de référendum tant que Donald Trump sera président.",
+    sourceId: "ctv-savard"
+  };
+
+  parId["pcq"].engagements = (parId["pcq"].engagements || []).concat([
+    E("fiscalite", "Déficit zéro en quatre ans; gel des embauches; fonction publique réduite de 5,6 %/an par attrition",
+      "Selon Noovo (hors liste blanche) : les mesures fiscales ne seront enclenchées qu'une fois le déficit zéro atteint en quatre ans; gel permanent des embauches et réduction de la fonction publique par attrition.",
+      "Déficit zéro en quatre ans (selon le compte rendu)", "Quatre ans", "Non précisé", "noovo-pcq", "19 août 2026", "horsliste"),
+    E("economie-energie", "Infrastructures : 75-80 % des investissements au maintien; PPP; retrait du marché du carbone",
+      "Selon Noovo (hors liste blanche) : faire passer la part des investissements de maintien d'actifs de 65 % à 75-80 %; seules les infrastructures « à fort impact économique » verraient le jour; exploration de PPP « bien encadrés »; retrait du marché du carbone.",
+      "Résorber le déficit de maintien des actifs (40 G$ selon le compte rendu)", "Non précisé", "Non précisé", "noovo-pcq", "19 août 2026", "horsliste"),
+    E("habitation", "Libéraliser la construction; bonifier l'aide aux locataires à revenus modestes",
+      "Selon Noovo et Le Devoir : faciliter l'accès à la propriété en libéralisant la construction; réviser la « surréglementation »; bonifier l'aide existante pour les locataires à revenus modestes.",
+      "Non précisé", "Non précisé", "Non précisé", "ledevoir-pcq2", "19 août 2026", "officiel"),
+    E("economie-cout", "Financer directement les enfants plutôt que les services de garde subventionnés",
+      "Selon Le Journal de Québec (hors liste blanche) : le PCQ propose de financer directement les enfants plutôt que les services de garde subventionnés.",
+      "Non précisé", "Non précisé", "Non précisé", "jdq-pcq", "19 août 2026", "horsliste"),
+    E("sante", "Abolir Santé Québec (comme le PQ, selon le compte rendu)",
+      "Selon Le Journal de Québec (hors liste blanche) : « Comme le Parti québécois, le PCQ abolirait Santé Québec afin de réduire la bureaucratie »; accroître les soins à domicile.",
+      "Réduire la bureaucratie (formulation rapportée)", "Non précisé", "Non précisé", "jdq-pcq", "19 août 2026", "horsliste"),
+    E("ressources", "Régime forestier révisé dès la première année; redevances accrues aux territoires",
+      "Selon Le Devoir : réviser le régime forestier dès la première année d'un éventuel mandat; augmenter les redevances versées aux territoires qui exploitent les ressources; sommet du monde municipal; faciliter regroupements et défusions.",
+      "Non précisé", "Première année d'un éventuel mandat (régime forestier)", "Non précisé", "ledevoir-pcq2", "19 août 2026", "officiel")
+  ]);
+
+  parId["pvq"].engagements = (parId["pvq"].engagements || []).concat([
+    E("habitation", "Baisse des loyers de 5 % par année pendant quatre ans",
+      "Première priorité 2026 annoncée sur le site officiel du parti.",
+      "Non précisé", "Quatre ans", "Non précisé", "src-pvq2026", "Annonces 2026", "officiel"),
+    E("economie-cout", "Réseau public d'épiceries « Alimentation Québec »",
+      "Deuxième priorité 2026 : entre 150 et 250 magasins publics, budget de 10 G$ (selon MonThetford, hors liste blanche), livraison gratuite, approvisionnement local, mêmes prix dans les régions nordiques.",
+      "Réduire le prix du panier d'épicerie de 25 à 30 % (formulation du parti)", "Non précisé", "10 G$ (selon MonThetford, à confirmer)", "src-pvq2026", "Annonces 2026", "officiel"),
+    E("sante", "Soins dentaires et optométriques gratuits",
+      "Proposition présentée par le chef et une candidate, selon le blogue officiel.",
+      "Non précisé", "Non précisé", "Non précisé", "src-pvq2026", "Annonces 2026", "officiel"),
+    E("securite", "Décriminalisation de toutes les drogues et réduction des risques",
+      "Proposition présentée devant un site d'injection supervisée, selon le blogue officiel.",
+      "Non précisé", "Non précisé", "Non précisé", "src-pvq2026", "Annonces 2026", "officiel"),
+    E("transports", "Gratuité du transport en commun",
+      "Proposition présentée à Saguenay (25 M$ pour la STS, selon le blogue officiel).",
+      "Non précisé", "Non précisé", "Non précisé", "src-pvq2026", "Annonces 2026", "officiel")
+  ]);
+
+  parId["climat-quebec"].engagements = (parId["climat-quebec"].engagements || []).concat([
+    E("economie-energie", "S'opposer au projet TES Canada",
+      "Engagement officiel du 3 avril 2026 : « utiliser toutes les tribunes et tous les moyens à sa disposition pour que le projet TES Canada ne voie pas le jour ».",
+      "Protéger le territoire, la mission d'Hydro-Québec et l'intérêt collectif (formulation du parti)", "Non précisé", "Non précisé", "climat-tes", "3 avril 2026", "officiel"),
+    E("transports", "Transport en commun local et régional gratuit",
+      "Proposition attribuée à la cheffe (source hors liste blanche, propos de 2023 : à revalider pour 2026).",
+      "Réduire les GES et l'utilisation de l'automobile (formulation rapportée)", "Non précisé", "Non précisé", "pressegauche-climat", "2023 (à revalider)", "horsliste"),
+    E("environnement", "Conversion des chauffages au gaz vers l'électricité ou la géothermie",
+      "Proposition attribuée à la cheffe (source hors liste blanche, propos de 2023 : à revalider pour 2026), avec aide financière gouvernementale facile d'accès.",
+      "Réduire les GES des secteurs résidentiels, commerciaux et industriels (formulation rapportée)", "Non précisé", "Non précisé", "pressegauche-climat", "2023 (à revalider)", "horsliste")
+  ]);
+
+  parId["bloc-pot"].engagements = [
+    E("securite", "Retirer du Code criminel les charges relatives au cannabis",
+      "« Nous travaillons pour que toutes les charges relatives au cannabis soient enlevées du Code criminel et pour que cesse l'ostracisme envers ceux qui consomment de la marijuana » (propos du chef rapportés en 2018; hors liste blanche).",
+      "Non précisé", "Non précisé", "Non précisé", "latribune-blocpot", "2018", "horsliste")
+  ];
+  /* Parti nul : engagement documenté (Radio-Canada) */
+  parId["parti-nul"].engagements = [
+    E("securite", "Faire compter les bulletins de vote annulés",
+      "« Son programme est simple : faire compter les bulletins de vote annulés » (Radio-Canada, 2018).",
+      "Comptabiliser les votes annulés", "Non précisé", "Non précisé", "rc-parti-nul", "28 août 2018", "media")
+  ];
+  parId["parti-libertarien"].engagements = [
+    E("fiscalite", "Réduire au minimum la taille de l'État et le taux d'imposition",
+      "« Est-ce que ça vous tente [...] de réduire cette patente-là qu'est devenu l'État québécois? De réduire la bureaucratie, réduire le taux d'imposition de façon maximale » (propos du chef, Radio-Canada 2022).",
+      "Non précisé", "Non précisé", "Non précisé", "rc-libertarien", "15 septembre 2022", "media")
+  ];
+  parId["quebec-innovant"].engagements = [
+    E("securite", "Transformer le système politique (démocratie plus représentative et participative)",
+      "Selon le site officiel : « La transformation du système politique pour rendre notre démocratie plus représentative, participative et saine »; le parti est né d'un constat de sous-représentation (Le Devoir 2023).",
+      "Non précisé", "Non précisé", "Non précisé", "quebecinnovant-site", "Consulté le 24 août 2026", "officiel")
+  ];
+  parId["ppq"].engagements = [
+    E("immigration", "Inscrire la lutte contre l'« immigration de masse » à la plateforme (propos rapportés)",
+      "Selon Le Journal de Québec (hors liste blanche) : « Les Québécois se font envahir. Il y a beaucoup trop de monde qui rentre. » Le parti remet aussi en avant des positions anti-vaccination. Vérification requise.",
+      "Non précisé", "Non précisé", "Non précisé", "jdq-ppq", "10 janvier 2026", "horsliste")
+  ];
+  parId["parti-culinaire"].engagements = [
+    E("agriculture", "« Gastronocratie » : Ministère de la Gastronomie, TVQ artisanale, repas améliorés",
+      "Selon les références encyclopédiques (hors liste blanche) : créer un Ministère de la Gastronomie; exempter de TVQ les restaurants artisanaux; améliorer les repas dans les hôpitaux, écoles et maisons de retraite; fin du commerce le dimanche.",
+      "Non précisé", "Non précisé", "Non précisé", "wiki-culinaire", "Consulté le 24 août 2026", "horsliste")
+  ];
+  parId["pcq-communiste"].engagements = [
+    E("economie", "Fin de l'« économie de guerre »; contre l'austérité",
+      "Conférence de presse du 29 juillet 2026 (organisation sœur fédérale) contre le budget militaire fédéral; le site officiel défend une société socialiste.",
+      "Non précisé", "Non précisé", "Non précisé", "communiste-ca", "31 juillet 2026", "officiel")
+  ];
+  parId["paq-quebec-debout"].engagements = [
+    E("habitation", "Construction massive de maisons en rangée",
+      "Le chef prône « un investissement pour la construction massive de maisons en rangée », avec un « effet domino certain sur l'accessibilité aux logements » (Le Courrier du Sud, hors liste blanche).",
+      "Améliorer l'accès à la propriété (formulation rapportée)", "Non précisé", "Non précisé", "courrierdusud-pape", "17 janvier 2026", "horsliste")
+  ];
+  parId["pmlq"].engagements = [
+    E("economie", "« Nouvelle direction de l'économie »; État souverain; constitution moderne",
+      "Programme cité par Journal Métro (archives 2014, hors liste blanche) : État indépendant et souverain, constitution moderne, renouveau démocratique, nouvelle direction de l'économie.",
+      "Non précisé", "Non précisé", "Non précisé", "metro-pmlq", "2014 (archives)", "horsliste")
+  ];
+})();
+
+/* ----- Source encyclopédique de recoupement pour les partis mineurs ----- */
+SOURCES["wiki-liste-2026"] = {
+  titre: "Liste des partis politiques du Québec (article encyclopédique)",
+  organisme: "Wikipédia (vérification croisée uniquement)",
+  type: "Vérification complémentaire (hors liste blanche)",
+  datePublication: "Article modifié en continu (consulté le 24 août 2026)",
+  dateConsultation: "24 août 2026",
+  url: "https://en.wikipedia.org/wiki/List_of_political_parties_in_Quebec",
+  extrait: "Tableau des partis enregistrés avec orientation idéologique déclarée : Bloc pot (légalisation du cannabis), Démocratie directe (démocratie directe), Équipe autonomiste (autonomisme), Parti culinaire (« gastronocratie »), Parti nul (abstentionnisme), PMLQ (marxisme-léninisme), etc.",
+  theme: "Recoupement — partis mineurs",
+  statut: "horsliste", horsListe: true
+};
+
+/* ==========================================================================
+   VUE GLOBALE — pour chaque parti, synthèse des 16 thèmes du comparateur.
+   null = « Non précisé dans les sources consultées ».
+   ========================================================================== */
+const VUE_GLOBALE = {
+  caq: {
+    "Économie": { t: "Coût de la vie « priorité numéro un »; remboursement de la taxe de bienvenue (≈100 M$ selon TVA, à confirmer)", s: "horsliste", src: "jdq-frechette" },
+    "Logement": { t: "Plan national de lutte contre l'itinérance; 28 M$ pour 3 régions; élargissement du PSL", s: "horsliste", src: "lp-itinerance" }
+  },
+  plq: {
+    "Santé et services sociaux": { t: "Télémédecine publique; professionnels en régions; reconnaissance des diplômes; soins à domicile", s: "officiel", src: "src-plq" },
+    "Éducation": { t: "États généraux en éducation; « revoir le système au complet »", s: "officiel", src: "src-plq" },
+    "Économie": { t: "Allègement fiscal des PME; marchés publics ouverts aux PME; accord de réciprocité avec l'Ontario (La Presse, à confirmer)", s: "officiel", src: "src-plq" },
+    "Emplois et entreprises": { t: "Entrepreneuriat, rémunération des stages, aide financière aux études (jeunesse)", s: "officiel", src: "plq-jeunesse" },
+    "Logement": { t: "100 000 logements par année « à terme »", s: "officiel", src: "src-plq" },
+    "Régions": { t: "Décentralisation réelle; nouveau partenariat municipal", s: "officiel", src: "src-plq" },
+    "Identité et langue": { t: "Protéger le français; francisation efficace", s: "officiel", src: "src-plq" },
+    "Arts, culture, tourisme et numérique": { t: "Culture au cœur du projet de société; rayonnement dans la francophonie", s: "officiel", src: "src-plq" }
+  },
+  qs: {
+    "Logement": { t: "Plafonner les hausses de loyer à l'inflation", s: "officiel", src: "src-qs" },
+    "Économie": { t: "Épiceries publiques; plafonnement des marges; taxation des grandes fortunes (5 G$/an)", s: "officiel", src: "src-qs" },
+    "Éducation": { t: "Financement de l'école publique via la taxation des grandes fortunes", s: "officiel", src: "src-qs" },
+    "Transports et infrastructures": { t: "Tramways Québec/Gatineau; lien structurant Est de Montréal", s: "officiel", src: "src-qs" },
+    "Environnement et ressources naturelles": { t: "Transition écologique (mention dans l'énoncé d'orientation)", s: "officiel", src: "src-qs" },
+    "Relations avec les peuples autochtones": { t: "Pays à bâtir « avec les Premiers Peuples » (mention)", s: "officiel", src: "src-qs" }
+  },
+  pq: {
+    "Santé et services sociaux": { t: "Abolir Santé Québec; 40 à 100 M$ réinvestis en soins directs; première ligne via CLSC", s: "officiel", src: "src-pq" },
+    "Justice": { t: "Réduire la judiciarisation des personnes en itinérance; moderniser la Loi sur l'aide aux personnes et aux familles (à confirmer)", s: "horsliste", src: "lp-itinerance" }
+  },
+  pcq: {
+    "Économie": { t: "Baisses d'impôt « historiques »; déficit zéro en 4 ans; fonction publique −5,6 %/an; taxe de consommation réduite", s: "mixte", src: "noovo-pcq" },
+    "Santé et services sociaux": { t: "Abolir Santé Québec; privé « sans frais » si délais déraisonnables; soins à domicile", s: "mixte", src: "jdq-pcq" },
+    "Familles": { t: "Politiques natalistes; financer directement les enfants plutôt que les CPE", s: "mixte", src: "jdq-pcq" },
+    "Transports et infrastructures": { t: "Maintien d'actifs 75-80 %; infrastructures à fort impact économique; PPP; tramway de Québec opposé", s: "mixte", src: "noovo-pcq" },
+    "Environnement et ressources naturelles": { t: "Retrait du marché du carbone; régime forestier révisé en 1re année", s: "mixte", src: "ledevoir-pcq2" },
+    "Logement": { t: "Libéraliser la construction; aide bonifiée aux locataires à revenus modestes", s: "mixte", src: "ledevoir-pcq2" },
+    "Régions": { t: "Redevances accrues aux territoires; sommet municipal; défusions facilitées", s: "officiel", src: "ledevoir-pcq2" }
+  },
+  pvq: {
+    "Logement": { t: "Baisse des loyers de 5 %/an pendant 4 ans", s: "officiel", src: "src-pvq2026" },
+    "Économie": { t: "Épiceries publiques « Alimentation Québec » (10 G$ selon MonThetford, à confirmer)", s: "officiel", src: "src-pvq2026" },
+    "Santé et services sociaux": { t: "Soins dentaires et optométriques gratuits", s: "officiel", src: "src-pvq2026" },
+    "Transports et infrastructures": { t: "Gratuité du transport en commun", s: "officiel", src: "src-pvq2026" },
+    "Justice": { t: "Décriminalisation de toutes les drogues; réduction des risques", s: "officiel", src: "src-pvq2026" }
+  },
+  "climat-quebec": {
+    "Transports et infrastructures": { t: "Transport en commun local et régional gratuit (propos 2023, à revalider)", s: "horsliste", src: "pressegauche-climat" },
+    "Environnement et ressources naturelles": { t: "Urgence climatique; conversion gaz → électricité/géothermie (à revalider); opposition à TES Canada", s: "mixte", src: "climat-tes" }
+  },
+  pacq: {
+    "Économie": { t: "Programme de réductions d'impôts 2027-2030", s: "officiel", src: "src-pacq" },
+    "Identité et langue": { t: "Bilinguisme; égalité des langues officielles (position déclarée)", s: "officiel", src: "src-pacq" },
+    "Relations avec les peuples autochtones": { t: "Droits des Premières Nations; réconciliation (position déclarée)", s: "officiel", src: "src-pacq" }
+  },
+  "bloc-pot": { "Justice": { t: "Retirer du Code criminel les charges liées au cannabis", s: "horsliste", src: "latribune-blocpot" } },
+  "parti-nul": { "Mode de scrutin": { t: "Faire compter les bulletins annulés", s: "media", src: "rc-parti-nul" } },
+  "parti-libertarien": { "Économie": { t: "État minimal; imposition réduite « au maximum »", s: "media", src: "rc-libertarien" } },
+  "quebec-innovant": { "Mode de scrutin": { t: "Démocratie plus représentative et participative", s: "officiel", src: "quebecinnovant-site" } },
+  ppq: { "Immigration": { t: "Opposition à l'« immigration de masse » (propos rapportés, à vérifier)", s: "horsliste", src: "jdq-ppq" } },
+  "parti-culinaire": { "Agriculture, pêcheries et alimentation": { t: "« Gastronocratie »; Ministère de la Gastronomie; TVQ artisanale", s: "horsliste", src: "wiki-culinaire" } },
+  "pcq-communiste": { "Économie": { t: "Fin de l'« économie de guerre »; société socialiste", s: "officiel", src: "communiste-ca" } },
+  "paq-quebec-debout": { "Logement": { t: "Construction massive de maisons en rangée", s: "horsliste", src: "courrierdusud-pape" } },
+  pmlq: { "Économie": { t: "« Nouvelle direction de l'économie »; État souverain (archives 2014)", s: "horsliste", src: "metro-pmlq" } },
+  "democratie-directe": { "Mode de scrutin": { t: "Démocratie directe (orientation déclarée, à vérifier)", s: "horsliste", src: "wiki-liste-2026" } },
+  "equipe-autonomiste": {},
+  "presence-quebec": {}
+};
+
+/* ----- Cellules du comparateur ajoutées pour la CAQ (sources hors liste blanche) ----- */
+(function () {
+  const set = (theme, fid, cell) => {
+    const b = COMPARATEUR.find((x) => x.theme === theme);
+    if (b) b.cellules[fid] = cell;
+  };
+  set("Économie", "caq", {
+    engagement: "Coût de la vie « priorité numéro un »; remboursement de la « taxe de bienvenue » annoncé (environ 100 M$ selon TVA, à confirmer).",
+    objectif: "« Alléger le fardeau des Québécois » (formulation rapportée)",
+    echeance: "Non précisé dans le document consulté",
+    cout: "Environ 100 M$ selon TVA (à confirmer)",
+    sourceId: "jdq-frechette", dateDoc: "10 août 2026", statut: "horsliste"
+  });
+  set("Logement", "caq", {
+    engagement: "Plan national de lutte contre l'itinérance; 28 M$ pour trois régions; élargissement du Programme de supplément au loyer.",
+    objectif: "Non précisé dans le document consulté",
+    echeance: "Engagements de campagne annoncés",
+    cout: "28 M$ selon La Presse (à confirmer)",
+    sourceId: "lp-itinerance", dateDoc: "15 août 2026", statut: "horsliste"
+  });
+})();

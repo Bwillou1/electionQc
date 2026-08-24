@@ -289,7 +289,17 @@ code { background: var(--surface-2); padding: .1em .4em; border-radius: 4px; fon
 .etiquette-verifie { background: var(--succes-conteneur); color: var(--succes); border-color: transparent; }
 .etiquette-media { background: var(--info-conteneur); color: var(--primaire); border-color: transparent; }
 .etiquette-maquette { background: #FBEFD9; color: #7A5A12; border-color: transparent; }
-.etiquette-nonprecise { background: var(--surface-2); color: var(--texte-3); border-color: transparent; }
+  .etiquette-nonprecise { background: var(--surface-2); color: var(--texte-3); border-color: transparent; }
+.etiquette-attention { background: #FBEFD9; color: #7A5A12; border-color: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) .etiquette-attention { background: #4a3d1e; color: #EAD79A; }
+}
+:root[data-theme="sombre"] .etiquette-attention { background: #4a3d1e; color: #EAD79A; }
+.icone-attention { width: 15px; height: 15px; color: #B26A00; vertical-align: -2px; flex: none; }
+:root[data-theme="sombre"] .icone-attention { color: #EAD79A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) .icone-attention { color: #EAD79A; }
+}
 .etiquette-brouillon { background: var(--erreur-conteneur); color: var(--erreur); border-color: transparent; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="clair"]) .etiquette-maquette { background: #4a3d1e; color: #EAD79A; }

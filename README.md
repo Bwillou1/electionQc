@@ -27,7 +27,8 @@ GitHub Pages est configuré pour déployer la racine de la branche `arena/01a031
 ## Fonctionnalités
 
 - Mode normal / mode avancé (comparateur documentaire de programmes), conservé dans le stockage local.
-- Pages : Accueil, Partis politiques, Autres partis (registre complet), Comparateur avancé, Méthodologie, Sources, Signaler une erreur, Licences, À propos.
+- Pages : Accueil, Partis politiques, Autres partis (registre complet), Vue globale (synthèse des 16 thèmes pour chacun des 20 partis), Comparateur avancé, Méthodologie, Sources, Signaler une erreur, Licences, À propos.
+- Chaque information issue d'une source hors de la liste blanche (médias non référencés, encyclopédies) est affichée avec une icône d'attention « vérification requise » plutôt que d'être omise.
 - Recherche et filtres par parti, thème et type de source; impression de fiche; partage sans message prérempli.
 - Objectif d'accessibilité : WCAG 2.2 AA.
 
