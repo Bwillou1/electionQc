@@ -95,6 +95,20 @@
     );
   }
 
+  /* N'affiche une ligne de définition que si la valeur est réellement précisée.
+     Les champs « Non précisé » et les dates complètes sont regroupés dans la
+     fiche de source (bouton « Voir la fiche de source » et page Sources). */
+  function estNonPrecis(v) {
+    if (v === null || v === undefined) return true;
+    const t = String(v).trim().toLowerCase();
+    return t === "" || t.indexOf("non précisé") === 0 || t === "sans objet";
+  }
+
+  function ligne(dt, valeur) {
+    if (estNonPrecis(valeur)) return "";
+    return "<dt>" + dt + "</dt><dd>" + esc(valeur) + "</dd>";
+  }
+
   function sourceFicheHTML(id, compact) {
     const s = SOURCES[id];
     if (!s) return "";
@@ -114,6 +128,8 @@
       '<dt>URL complète</dt><dd><a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.url) + "</a></dd>" +
       '<dt>Extrait justificatif</dt><dd><span class="extrait">' + esc(s.extrait) + "</span></dd>" +
       "<dt>Thème associé</dt><dd>" + esc(s.theme) + "</dd>" +
+      "<dt>Niveau de gouvernement</dt><dd>Provincial (Québec)</dd>" +
+      "<dt>Champs détaillés</dt><dd>Objectif annoncé, échéancier, coût ou financement et informations manquantes des engagements associés à cette source sont consignés ici (les dépliants n'affichent que ce qui est précisé).</dd>" +
       "</dl>" +
       "</article>"
     );
@@ -532,7 +548,7 @@
       '<div class="comparateur-grille" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">' +
       vueGlobalePartiHTML(p.id) + "</div>" +
       "<h2>Thèmes</h2>" +
-      '<p class="encadre encadre-info" style="margin:0 0 14px">La structure est identique pour tous les partis. Lorsqu\u2019une donnée n\u2019est pas disponible, la mention « Non précisé » est affichée plutôt qu\u2019une estimation.</p>' +
+      '<p class="encadre encadre-info" style="margin:0 0 14px">La structure est identique pour tous les partis. Les champs non précisés ne sont pas répétés dans les dépliants : l\u2019information complète (objectif, échéancier, coût, dates, extrait, niveau de gouvernement) est regroupée dans la fiche de source de chaque engagement.</p>' +
       themesHTML +
       autreBloc +
       docsHTML +
@@ -546,13 +562,11 @@
     const champs =
       "<dl>" +
       "<dt>Position ou engagement déclaré</dt><dd>" + icone + esc(e.detail || e.titre) + "</dd>" +
-      "<dt>Objectif annoncé</dt><dd>" + esc(e.objectif || NON_PRECISE) + "</dd>" +
-      "<dt>Échéancier</dt><dd>" + esc(e.echeance || NON_PRECISE) + "</dd>" +
-      "<dt>Coût ou financement</dt><dd>" + esc(e.cout || NON_PRECISE) + "</dd>" +
-      "<dt>Date de publication</dt><dd>" + esc(e.datePublication || NON_PRECISE) + "</dd>" +
-      "<dt>Date de consultation</dt><dd>" + esc((SOURCES[e.sourceId] || {}).dateConsultation || SITE.maj) + "</dd>" +
-      "<dt>Niveau de gouvernement</dt><dd>Provincial (Québec)</dd>" +
-      "</dl>";
+      ligne("Objectif annoncé", e.objectif) +
+      ligne("Échéancier", e.echeance) +
+      ligne("Coût ou financement", e.cout) +
+      "</dl>" +
+      '<p class="note-champs">Objectif, échéancier, coût, dates complètes, extrait justificatif et niveau de gouvernement : regroupés dans la fiche de source (bouton ci-dessous) et la page Sources.</p>';
     const sourceLigne = e.sourceId
       ? '<p style="margin-top:10px">' + statutEtiquette(e.statut) +
         ' <button type="button" class="btn btn-texte btn-petit" data-action="voir-source" data-source="' + e.sourceId + '">Voir la fiche de source</button></p>'
@@ -638,14 +652,13 @@
           ? '<div class="engagement" style="margin:0;border:none;padding:0">' +
             "<dl>" +
             "<dt>Engagement déclaré</dt><dd>" + esc(c.engagement) + "</dd>" +
-            "<dt>Objectif annoncé</dt><dd>" + esc(c.objectif || NON_PRECISE_DOC) + "</dd>" +
-            "<dt>Échéancier</dt><dd>" + esc(c.echeance || NON_PRECISE_DOC) + "</dd>" +
-            "<dt>Coût ou financement</dt><dd>" + esc(c.cout || NON_PRECISE_DOC) + "</dd>" +
-            "<dt>Indicateurs mesurables</dt><dd>Non précisés dans le document consulté</dd>" +
-            "<dt>Source officielle</dt><dd><button type='button' class='btn btn-texte btn-petit' data-action='voir-source' data-source='" + c.sourceId + "'>Fiche de source</button></dd>" +
-            "<dt>Date du document</dt><dd>" + esc(c.dateDoc || NON_PRECISE) + "</dd>" +
-            "<dt>Informations manquantes</dt><dd>Voir « Non précisé » ci-dessus</dd>" +
-            "</dl></div><p class='cellule-statut'>" + statutEtiquette(c.statut) + "</p>"
+            ligne("Objectif annoncé", c.objectif) +
+            ligne("Échéancier", c.echeance) +
+            ligne("Coût ou financement", c.cout) +
+            "</dl>" +
+            '<p class="note-champs">Dates complètes, extrait et champs non précisés : regroupés dans la fiche de source.</p>' +
+            '<p style="margin:6px 0 0"><button type="button" class="btn btn-texte btn-petit" data-action="voir-source" data-source="' + c.sourceId + '">Fiche de source</button></p>' +
+            "</div><p class='cellule-statut'>" + statutEtiquette(c.statut) + "</p>"
           : '<p class="non-precise">' + NON_PRECISE_DOC + ".</p>";
         return (
           '<div class="carte cellule-parti" data-parti="' + fid + '" style="--accent:' + p.accent + '">' +
