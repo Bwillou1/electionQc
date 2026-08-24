@@ -485,7 +485,7 @@
       const eng = (p.engagements || []).filter((e) => e.theme === t.id && e.statut !== "non-precise");
       const corps = eng.length
         ? eng.map((e) => engagementHTML(p, t.nom, e)).join("")
-        : "<p class=\"non-precise\">Vérifié le " + SITE.maj + " (site officiel du parti et sources recensées) : le parti n'a publié aucun engagement sur ce thème à ce jour. " + NON_PRECISE_SOURCES + "</p>";
+        : '<p class="non-precise">Aucun engagement publié dans les documents consultés.</p>';
       return (
         '<details class="accordeon"><summary><span style="display:inline-flex;gap:10px;align-items:center"><span class="point-parti" style="--accent:' + p.accent + '"></span>' +
         esc(t.nom) + "</span></summary><div class='accordeon-corps'>" +

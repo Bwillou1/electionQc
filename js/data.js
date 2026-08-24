@@ -2453,3 +2453,44 @@ Object.assign(SOURCES, {
   });
   VUE_GLOBALE["climat-quebec"]["Mode de scrutin"] = null;
 })();
+
+/* ==========================================================================
+   ENRICHISSEMENT no 6 — PaCQ : éducation (position documentée sur la
+   loi 96/loi 14 et les établissements d'enseignement anglophones).
+   ========================================================================== */
+Object.assign(SOURCES, {
+  "wiki-pacq": {
+    titre: "Canadian Party of Quebec (article encyclopédique)",
+    organisme: "Wikipédia (vérification croisée)",
+    type: "Vérification complémentaire (hors liste blanche)",
+    datePublication: "Article modifié en continu (consulté le 25 août 2026)",
+    dateConsultation: "25 août 2026",
+    url: "https://en.wikipedia.org/wiki/Canadian_Party_of_Quebec",
+    extrait: "Le parti défend le « Canadian exceptionalism », l'abolition du nationalisme politique et la protection des droits individuels; il a appelé à limiter le recours à la clause dérogatoire (CPAC). 21 candidats annoncés au congrès du 21 juin 2026.",
+    theme: "Parti — PaCQ",
+    statut: "horsliste", horsListe: true
+  }
+});
+(function () {
+  const parId = {};
+  PARTIS.forEach((p) => (parId[p.id] = p));
+  parId["pacq"].engagements.push({
+    theme: "education",
+    titre: "Défense des droits linguistiques en éducation : rejet des « politiques linguistiques coercitives » (loi 96 / loi 14)",
+    detail: "Selon le site officiel (pilier « Droits linguistiques ») : « Défendre l'égalité des langues officielles et rejeter les politiques linguistiques coercitives. » La loi 96 (devenue loi 14) plafonne notamment les effectifs des cégeps anglophones et impose des exigences de français; le parti s'oppose à ces mesures qui touchent les établissements d'enseignement anglophones (position du parti; contexte vérifié par recoupement, hors liste blanche).",
+    objectif: "Égalité des langues officielles (formulation du parti)",
+    echeance: "Non précisé",
+    cout: "Non précisé",
+    sourceId: "src-pacq",
+    datePublication: "Site consulté le 23 août 2026",
+    statut: "officiel"
+  });
+  parId["pacq"].autreDocumente = {
+    texte: "Le parti demande de limiter le recours à la clause dérogatoire (conférence à la tribune de presse parlementaire, reprise par CPAC et Wikipédia, hors liste blanche) et affirme avoir présenté 21 candidats au congrès du 21 juin 2026.",
+    sourceId: "wiki-pacq"
+  };
+  Object.assign(VUE_GLOBALE.pacq, {
+    "Éducation": { t: "Rejet des politiques linguistiques coercitives (loi 96/14) touchant les établissements anglophones", s: "officiel", src: "src-pacq" },
+    "Identité et langue": { t: "Bilinguisme officiel; égalité des langues; limites à la clause dérogatoire", s: "mixte", src: "wiki-pacq" }
+  });
+})();
